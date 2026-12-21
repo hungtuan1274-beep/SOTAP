@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sổ tập</title>
+<meta name="theme-color" content="#141518">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sổ tập">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3ef,#0f1012);--ink:light-dark(#141518,#f0f0ec);--card:light-dark(#fff,#1a1b1e);--line:light-dark(#deded8,#2c2d31);--mut:light-dark(#62625c,#a0a09a);--acc:#ff4b1f;--accs:light-dark(#ffe6dd,#3a1a10);--iron:#141518;--chalk:#f0f0ec}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--iron);color:var(--chalk);border-bottom:4px solid var(--acc);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:14px;flex-wrap:wrap}
+h1{font-size:clamp(38px,9vw,52px);letter-spacing:.5px}
+h1 span{color:var(--acc)}
+.stat{font-size:14px;color:#b9b9b3}
+.stat b{color:var(--chalk);font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-right:3px}
+.tabs{display:flex;gap:6px;padding:12px 0 0}
+.tabs button{flex:1;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:10px;font-weight:600;padding:0 6px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#remind{margin-top:10px;background:var(--accs);border-radius:10px;padding:10px 12px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#remind button{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:6px 12px;min-height:36px;font-weight:600;font-size:14px;white-space:nowrap}
+
+form,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;display:grid;gap:12px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.ex input{font-size:18px;font-weight:600}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}
+.st input{text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:700;padding:4px}
+.st button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font-size:22px;font-weight:600}
+.st button:active{background:var(--accs)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin:0}
+.chk input{width:20px;min-height:20px;accent-color:var(--acc)}
+.hint{font-size:14px;background:var(--accs);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.hint:empty{display:none}
+.hint button{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:6px 12px;min-height:36px;font-weight:600;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.go{flex:1;min-height:54px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:700;letter-spacing:.5px}
+.ghost{min-height:54px;border:1.5px solid var(--line);background:none;border-radius:12px;padding:0 16px;font-weight:600}
+.days{display:flex;gap:6px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;min-height:46px;font-size:14px;font-weight:600;text-align:left;line-height:1.2}
+.days button small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+.days button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.days button.on small{color:#fff}
+
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 10px;gap:10px}
+h2{font-size:30px}
+.sec span{font-size:14px;color:var(--mut)}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.gh{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.gh b{font-size:17px}
+.gh span{font-size:13px;color:var(--mut)}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+li.on{background:var(--accs)}
+.set{flex:1;display:grid;grid-template-columns:28px auto minmax(0,1fr);align-items:center;gap:10px;text-align:left;border:0;background:none;padding:10px 14px;min-height:48px}
+.set .n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;display:grid;place-items:center}
+.set .w{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;white-space:nowrap}
+.set .m{font-size:13px;color:var(--mut)}
+.set .m i{display:block;font-style:normal}
+.x{width:48px;flex:none;border:0;background:none;color:var(--mut);font-size:22px}
+.empty{color:var(--mut);background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;margin:0}
+
+.tot{background:var(--iron);color:var(--chalk);border-radius:16px;padding:16px;margin-top:14px}
+.tot .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.tot .big{font-size:56px}
+.tot .big small{font-size:22px;color:#b9b9b3;margin-left:4px}
+.tot input{width:auto;min-height:40px;background:#24262a;border-color:#3a3c41;color:var(--chalk);color-scheme:dark}
+.kb{height:10px;background:#2d2f33;border-radius:6px;overflow:hidden;margin:10px 0 14px}
+.kb i,.mb i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px;color:#b9b9b3}
+.mac b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px;color:var(--chalk)}
+.mb{height:6px;background:#2d2f33;border-radius:4px;overflow:hidden;margin-top:4px}
+.mb i{background:var(--chalk)}
+#man{display:grid;gap:8px}
+#man .g4 input{padding:8px 6px;text-align:center}
+.fu{font-size:14px;color:var(--mut);margin-top:4px}
+.food{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 14px;min-height:52px}
+.food b{font-weight:500}
+.food .k{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;text-align:right}
+.food small{color:var(--mut);font-size:13px}
+details{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details .acts{margin-top:12px}
+
+.hbar{display:flex;gap:8px;margin-top:14px}
+.hbar select{flex:1}
+.hbar button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;min-height:46px;font-weight:600;white-space:nowrap}
+#prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+#prog:empty{display:none}
+#prog h2{font-size:24px;margin-bottom:4px}
+#prog p{font-size:13px;color:var(--mut);margin:0 0 10px}
+.bar{display:grid;grid-template-columns:52px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bt{height:18px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.bar:last-child .bt i{background:var(--acc)}
+.bv{text-align:right;font-weight:600}
+.day{margin-top:18px}
+.day h3{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.day h3 span{color:var(--mut);font-weight:500;font-size:13px}
+.hx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.hx b{display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 9px;font-size:14px;min-height:34px}
+.chips button small{color:var(--mut);margin-left:4px}
+.bk h2{font-size:26px}
+.bk p{margin:0;font-size:14px;color:var(--mut)}
+.bk .ghost{flex:1;min-height:48px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.lbl{display:flex;align-items:center;justify-content:center;margin:0;color:var(--ink);font-size:16px}
+
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,200%);background:var(--iron);color:var(--chalk);border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;font-size:15px;box-shadow:0 8px 30px #0005;transition:transform .2s;max-width:calc(100% - 32px);z-index:9}
+#toast.on{transform:translate(-50%,0)}
+#undo{border:0;background:none;color:var(--acc);font-weight:700;min-height:36px}
+footer{height:calc(90px + env(safe-area-inset-bottom))}
+</style></head><body>
+
+<header><div class="wrap">
+  <h1>Sổ <span>tập</span></h1>
+  <div class="stat" id="stat"></div>
+</div></header>
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-log" data-tab="log" aria-selected="true">Ghi set</button>
+    <button role="tab" id="t-meal" data-tab="meal" aria-selected="false">Bữa ăn</button>
+    <button role="tab" id="t-hist" data-tab="hist" aria-selected="false">Lịch sử</button>
+  </div>
+  <div id="remind" hidden><span id="rmsg"></span><button type="button" id="rbk">Sao lưu</button></div>
+</div>
+
+<main class="wrap" id="p-log">
+<div class="days" id="days" aria-label="Chọn ngày tập"></div>
+<form id="f" autocomplete="off">
+  <div class="ex"><label for="ex">Bài tập</label><input id="ex" list="exl" placeholder="VD: Lat Pulldown"><datalist id="exl"></datalist></div>
+  <div id="prev" class="hint"></div>
+  <div class="g2">
+    <div><label for="kg">Mức tạ (kg)</label><div class="st"><button type="button" data-st="kg,-2.5" aria-label="Giảm tạ">−</button><input id="kg" type="number" inputmode="decimal" step="0.25" min="0" placeholder="0"><button type="button" data-st="kg,2.5" aria-label="Tăng tạ">+</button></div></div>
+    <div><label for="reps">Số rep</label><div class="st"><button type="button" data-st="reps,-1" aria-label="Giảm rep">−</button><input id="reps" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"><button type="button" data-st="reps,1" aria-label="Tăng rep">+</button></div></div>
+    <div><label for="rir">RIR</label><div class="st"><button type="button" data-st="rir,-1" aria-label="Giảm RIR">−</button><input id="rir" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rir,1" aria-label="Tăng RIR">+</button></div></div>
+    <div><label for="rpe">RPE</label><div class="st"><button type="button" data-st="rpe,-0.5" aria-label="Giảm RPE">−</button><input id="rpe" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rpe,0.5" aria-label="Tăng RPE">+</button></div></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="link" checked> Tự tính RPE = 10 − RIR</label>
+  <div class="g2">
+    <div><label for="d">Ngày</label><input id="d" type="date"></div>
+    <div><label for="day">Buổi</label><select id="day"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>Khác</option></select></div>
+  </div>
+  <div><label for="note">Ghi chú (tuỳ chọn)</label><input id="note" placeholder="VD: 50+50, drop set, tempo 3-1-1"></div>
+  <div class="acts"><button id="save" class="go" type="submit">Lưu set</button><button id="cancel" class="ghost" type="button" hidden>Huỷ sửa</button></div>
+</form>
+<div class="sec"><h2 id="dlabel">Hôm nay</h2><span id="dsum"></span></div>
+<div id="today"></div>
+</main>
+
+<section class="wrap" id="p-meal" hidden>
+  <div class="tot">
+    <div class="row"><div class="big"><span id="kc">0</span><small id="kgoal">kcal</small></div><input id="md" type="date" aria-label="Ngày"></div>
+    <div class="kb"><i id="kbar" style="width:0"></i></div>
+    <div class="mac" id="mac"></div>
+  </div>
+  <form id="mf" autocomplete="off">
+    <div class="ex"><label for="fd">Món ăn</label><input id="fd" list="fdl" placeholder="VD: Ức gà, Cơm trắng, Phở bò"><datalist id="fdl"></datalist></div>
+    <div id="fhint" class="hint"></div>
+    <div class="g2">
+      <div><label for="fq">Lượng</label><div class="st"><button type="button" data-st="fq,-1" aria-label="Giảm lượng">−</button><input id="fq" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><button type="button" data-st="fq,1" aria-label="Tăng lượng">+</button></div><div class="fu" id="fu">phần</div></div>
+      <div><label for="fm">Bữa</label><select id="fm"><option>Sáng</option><option>Trưa</option><option>Phụ</option><option>Tối</option></select></div>
+    </div>
+    <div id="man" hidden>
+      <label>Món mới: nhập dinh dưỡng cho lượng ở trên</label>
+      <div class="g4">
+        <div><label for="mk">kcal</label><input id="mk" type="number" inputmode="decimal" min="0"></div>
+        <div><label for="mp">Protein</label><input id="mp" type="number" inputmode="decimal" min="0"></div>
+        <div><label for="mc">Carb</label><input id="mc" type="number" inputmode="decimal" min="0"></div>
+        <div><label for="mfat">Fat</label><input id="mfat" type="number" inputmode="decimal" min="0"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="fsave" checked> Lưu vào "Món của tôi" để lần sau tự tính</label>
+    </div>
+    <div class="acts"><button class="go" type="submit">Thêm món</button></div>
+  </form>
+  <div class="sec"><h2>Đã ăn</h2><span id="msum"></span></div>
+  <div id="meals"></div>
+  <details>
+    <summary>Mục tiêu mỗi ngày</summary>
+    <div class="g2" style="margin-top:10px">
+      <div><label for="gk">Calo (kcal)</label><input id="gk" type="number" inputmode="numeric" min="0" placeholder="VD: 2500"></div>
+      <div><label for="gp">Protein (g)</label><input id="gp" type="number" inputmode="numeric" min="0" placeholder="VD: 150"></div>
+    </div>
+    <div class="acts"><button type="button" class="ghost" id="gsave" style="flex:1;min-height:46px">Lưu mục tiêu</button></div>
+  </details>
+  <p style="font-size:13px;color:var(--mut);margin:12px 0 0">Calo của món có sẵn là số trung bình ước tính; món quán ăn có thể chênh 20–30%.</p>
+</section>
+
+<section class="wrap" id="p-hist" hidden>
+  <div class="hbar"><select id="fex" aria-label="Lọc theo bài tập"><option value="">Tất cả bài tập</option></select><button type="button" id="copy">Sao chép</button></div>
+  <div id="prog"></div>
+  <div id="hist"></div>
+  <div class="card bk" id="bk">
+    <h2>Sao lưu</h2>
+    <p id="bkinfo">Dữ liệu chỉ nằm trên máy này. Thỉnh thoảng xuất file sao lưu và cất vào Files hoặc iCloud Drive.</p>
+    <div class="acts">
+      <button type="button" class="ghost" id="exjson">Xuất file sao lưu</button>
+      <button type="button" class="ghost" id="excsv">Xuất CSV (Excel)</button>
+    </div>
+    <div class="acts">
+      <label class="ghost lbl" for="imfile" style="flex:1;min-height:48px">Nhập file sao lưu</label>
+      <input type="file" id="imfile" accept=".json,application/json" class="vh">
+    </div>
+  </div>
+</section>
+
+<div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button" hidden>Hoàn tác</button></div>
+<footer></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const PRE=['Lat Pulldown','Pull-up','Barbell Row','Seated Cable Row','T-Bar Row','Bicep Curl','Hammer Curl','Preacher Curl','Tricep Pushdown','Skull Crusher','Overhead Tricep Extension','Cable Crunch','Hanging Leg Raise','Bench Press','Incline Dumbbell Press','Overhead Press','Lateral Raise','Squat','Hack Squat','Leg Press','Romanian Deadlift','Deadlift','Leg Curl','Leg Extension','Calf Raise','Adductor'];
+// [tên, đơn vị, lượng gốc, kcal, protein, carb, fat] — số trung bình ước tính
+const FOODS=[['Ức gà (chín)','g',100,165,31,0,3.6],['Đùi gà bỏ da (chín)','g',100,209,26,0,11],['Thịt bò nạc (chín)','g',100,217,26,0,12],['Thịt heo nạc (chín)','g',100,242,27,0,14],['Cá hồi (chín)','g',100,206,22,0,12],['Cá basa (chín)','g',100,130,19,0,6],['Tôm (chín)','g',100,99,24,0.2,0.3],['Đậu phụ','g',100,76,8,1.9,4.8],['Trứng gà','quả',1,72,6.3,0.4,4.8],['Lòng trắng trứng','quả',1,17,3.6,0.2,0.1],['Cơm trắng','g',100,130,2.7,28,0.3],['Cơm trắng (chén)','chén',1,200,4,44,0.4],['Khoai lang luộc','g',100,86,1.6,20,0.1],['Yến mạch','g',100,389,16.9,66,6.9],['Bánh mì sandwich','lát',1,75,2.5,13,1],['Bánh mì thịt','ổ',1,450,18,50,18],['Phở bò','tô',1,450,25,55,12],['Bún bò Huế','tô',1,480,25,60,15],['Bún chả','phần',1,550,25,65,20],['Cơm tấm sườn','đĩa',1,650,30,80,22],['Cơm gà','đĩa',1,600,32,75,18],['Hủ tiếu','tô',1,420,20,58,10],['Bánh cuốn','đĩa',1,380,13,60,9],['Xôi','gói',1,400,8,75,8],['Mì gói','gói',1,350,7,50,14],['Rau luộc','g',100,30,2,5,0.3],['Bông cải xanh','g',100,34,2.8,7,0.4],['Chuối','quả',1,105,1.3,27,0.4],['Táo','quả',1,95,0.5,25,0.3],['Sữa tươi không đường','ml',100,62,3.2,4.8,3.3],['Sữa chua','hũ',1,100,3.5,15,3],['Whey protein','muỗng',1,120,24,3,1.5],['Bơ đậu phộng','muỗng',1,95,4,3,8],['Hạnh nhân','g',100,579,21,22,50],['Dầu ăn','muỗng canh',1,120,0,0,14],['Cà phê sữa đá','ly',1,150,2,25,4],['Trà sữa trân châu','ly',1,450,4,75,14],['Nước ngọt có ga','lon',1,140,0,39,0],['Bia','lon',1,150,1.6,13,0]];
+const K={sets:'soTap.v1',meals:'soTap.meals',foods:'soTap.foods',cfg:'soTap.cfg'},KB='soTap.lastBackup',KF='soTap.form';
+const D={sets:[],meals:[],foods:[],cfg:[]};
+const SLOTS=['Sáng','Trưa','Phụ','Tối'];
+const F=['ex','kg','reps','rir','rpe','d','day','note','link','fex','fd','fq','fm','md','mk','mp','mc','mfat','fsave'];
+let editing=null,tab='log',lastDel=null,tt,lastFood='';
+const num=v=>v===''||v==null||isNaN(+v)?null:+v;
+const r1=n=>Math.round(n*10)/10;
+const fmt=n=>n==null||isNaN(n)?'–':(+n).toLocaleString('vi-VN',{maximumFractionDigits:2});
+const e1=r=>r.kg&&r.reps?r.kg*(1+(r.reps+(r.rir??0))/30):0;
+const nice=d=>{const[y,m,dd]=d.split('-');return new Date(y,m-1,dd).toLocaleDateString('vi-VN',{weekday:'short',day:'numeric',month:'numeric'})};
+const short=d=>{const[,m,dd]=d.split('-');return +dd+'/'+ +m};
+const tag=r=>[r.rir!=null?'RIR '+fmt(r.rir):'',r.rpe!=null?'RPE '+fmt(r.rpe):''].filter(Boolean).join(' · ');
+const same=(a,b)=>String(a).trim().toLowerCase()===String(b).trim().toLowerCase();
+const sorted=()=>D.sets.slice().sort((a,b)=>a.ts-b.ts);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const slotNow=()=>{const h=new Date().getHours();return h<10?'Sáng':h<14?'Trưa':h<17?'Phụ':'Tối'};
+const goal=()=>D.cfg.find(x=>x.id==='goal')||{};
+const sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0);
+const group=(list,key)=>{const g=new Map();list.forEach(r=>{const k=r[key];if(!g.has(k))g.set(k,[]);g.get(k).push(r)});return g};
+
+function toast(msg,undo){$('tmsg').textContent=msg;$('undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:2200)}
+
+/* ---------- lưu trên máy ---------- */
+function load(){for(const n in K){try{const v=JSON.parse(localStorage.getItem(K[n])||'[]');D[n]=Array.isArray(v)?v:[]}catch{D[n]=[]}}}
+function save(n){try{localStorage.setItem(K[n],JSON.stringify(D[n]))}catch{toast('Máy không cho lưu, bộ nhớ có thể đã đầy')}}
+function put(n,r){const i=D[n].findIndex(x=>x.id===r.id);i<0?D[n].push(r):D[n][i]=r;save(n);render()}
+function del(n,id){D[n]=D[n].filter(x=>x.id!==id);save(n);render()}
+function saveForm(){try{const f={};F.forEach(i=>{const e=$(i);f[i]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KF,JSON.stringify({f,tab}))}catch{}}
+
+/* ---------- tab & sửa set ---------- */
+function setTab(t){tab=t;for(const x of['log','meal','hist']){$('p-'+x).hidden=t!==x;$('t-'+x).setAttribute('aria-selected',t===x)}scrollTo(0,0);saveForm()}
+function stopEdit(){editing=null;$('save').textContent='Lưu set';$('cancel').hidden=true;render()}
+function loadSet(r,edit){
+  $('ex').value=r.ex;$('kg').value=r.kg??'';$('reps').value=r.reps??'';$('rir').value=r.rir??'';$('rpe').value=r.rpe??'';
+  if(edit){editing=r.id;$('d').value=r.d;$('day').value=r.day||'';$('note').value=r.note||'';$('save').textContent='Cập nhật set';$('cancel').hidden=false;setTab('log');$('f').scrollIntoView({block:'start'})}
+  render();saveForm();
+}
+
+/* ---------- vẽ ---------- */
+function render(){
+  const all=sorted(),used=[...new Set(all.slice().reverse().map(r=>r.ex))];
+  $('exl').innerHTML=[...new Set([...used,...PRE])].map(x=>`<option value="${esc(x)}">`).join('');
+  const fv=$('fex').value;
+  $('fex').innerHTML='<option value="">Tất cả bài tập</option>'+used.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  $('fex').value=used.includes(fv)?fv:'';
+  const days=new Set(all.map(r=>r.d)),kt=sum(D.meals.filter(m=>m.d===today()),'kcal');
+  $('stat').innerHTML=`<b>${days.size}</b>buổi · <b>${all.length}</b>set · <b>${fmt(Math.round(kt))}</b>kcal hôm nay`;
+  const d=$('d').value||today(),list=all.filter(r=>r.d===d),g=group(list,'ex');
+  $('dlabel').textContent=d===today()?'Hôm nay':nice(d);
+  const vol=list.reduce((s,r)=>s+(r.kg||0)*(r.reps||0),0);
+  $('dsum').textContent=list.length?`${list.length} set · ${fmt(vol)} kg tổng`:'';
+  $('today').innerHTML=list.length?[...g].map(([ex,s])=>`<div class="grp"><div class="gh"><b>${esc(ex)}</b><span>${s.length} set · ${fmt(s.reduce((a,r)=>a+(r.kg||0)*(r.reps||0),0))} kg</span></div><ol>${s.map((r,i)=>`<li class="${r.id===editing?'on':''}"><button type="button" class="set" data-ed="${esc(r.id)}" aria-label="Sửa set ${i+1}"><span class="n">${i+1}</span><span class="w">${fmt(r.kg)} × ${fmt(r.reps)}</span><span class="m">${esc(tag(r))}${r.note?`<i>${esc(r.note)}</i>`:''}</span></button><button type="button" class="x" data-del="sets:${esc(r.id)}" aria-label="Xoá set">×</button></li>`).join('')}</ol></div>`).join('')
+    :'<p class="empty">Chưa có set nào cho ngày này. Gõ tên bài tập ở trên để bắt đầu.</p>';
+  daysBar();prev();meals();hist();remind();
+}
+function daysBar(){
+  const cur=$('d').value||today(),ds=[...new Set([today(),cur,...D.sets.map(r=>r.d)])].sort().reverse().slice(0,30);
+  $('days').innerHTML=ds.map(d=>{const n=D.sets.filter(r=>r.d===d).length;return `<button type="button" data-go="${esc(d)}" class="${d===cur?'on':''}">${d===today()?'Hôm nay':esc(nice(d))}<small>${n?n+' set':'chưa tập'}</small></button>`}).join('');
+}
+function prev(){
+  const ex=$('ex').value.trim(),d=$('d').value||today();
+  if(!ex){$('prev').innerHTML='';return}
+  const past=sorted().filter(r=>same(r.ex,ex)&&r.d<d);
+  if(!past.length){$('prev').innerHTML='';return}
+  const ld=past[past.length-1].d,s=past.filter(r=>r.d===ld),top=s.reduce((a,b)=>e1(b)>e1(a)?b:a);
+  $('prev').innerHTML=`<span><b>Lần trước</b> (${esc(nice(ld))}): ${s.map(r=>`${fmt(r.kg)}×${fmt(r.reps)}${r.rir!=null?' @'+fmt(r.rir):''}`).join(', ')}</span><button type="button" id="useprev" data-id="${esc(top.id)}">Lấy set nặng nhất</button>`;
+}
+
+/* ---------- bữa ăn ---------- */
+function findFood(n){
+  n=String(n).trim();if(!n)return null;
+  const c=D.foods.find(f=>same(f.name,n));if(c)return c;
+  const b=FOODS.find(f=>same(f[0],n));
+  return b?{name:b[0],unit:b[1],base:b[2],kcal:b[3],p:b[4],c:b[5],f:b[6]}:null;
+}
+const calc=(fd,q)=>{const k=q/fd.base;return{kcal:Math.round(fd.kcal*k),p:r1(fd.p*k),c:r1(fd.c*k),f:r1(fd.f*k)}};
+const ustr=(q,u)=>`${fmt(q)} ${u}`;
+function foodForm(){
+  const name=$('fd').value.trim(),fd=findFood(name);
+  if(fd&&fd.name!==lastFood){$('fq').value=fd.base;lastFood=fd.name}
+  if(!fd)lastFood='';
+  $('man').hidden=!!fd||!name;
+  $('fu').textContent=fd?fd.unit:'phần';
+  const q=num($('fq').value);
+  if(fd){const v=calc(fd,q??0);$('fhint').innerHTML=`<span>${esc(ustr(fd.base,fd.unit))} = ${fmt(fd.kcal)} kcal${q!=null?` · <b>${esc(ustr(q,fd.unit))} ≈ ${fmt(v.kcal)} kcal</b> · P ${fmt(v.p)} · C ${fmt(v.c)} · F ${fmt(v.f)}`:''}</span>`}
+  else $('fhint').innerHTML=name?'<span>Món chưa có trong danh sách. Nhập dinh dưỡng bên dưới, lần sau app tự tính.</span>':'';
+}
+function meals(){
+  const used=[...new Set(D.meals.slice().sort((a,b)=>b.ts-a.ts).map(m=>m.name))];
+  $('fdl').innerHTML=[...new Set([...D.foods.map(f=>f.name),...FOODS.map(f=>f[0]),...used])].map(x=>`<option value="${esc(x)}">`).join('');
+  const d=$('md').value||today(),list=D.meals.filter(m=>m.d===d).sort((a,b)=>a.ts-b.ts),G=goal();
+  const k=sum(list,'kcal'),p=sum(list,'p'),c=sum(list,'c'),f=sum(list,'f');
+  $('kc').textContent=fmt(Math.round(k));
+  $('kgoal').textContent=G.kcal?`/ ${fmt(G.kcal)} kcal`:'kcal';
+  $('kbar').style.width=G.kcal?Math.min(100,k/G.kcal*100).toFixed(1)+'%':'0';
+  $('mac').innerHTML=[['Protein',p,G.p],['Carb',c],['Fat',f]].map(([l,v,t])=>`<div><b>${fmt(Math.round(v))}${t?`<small style="font-size:15px;color:#b9b9b3"> / ${fmt(t)}</small>`:''} g</b>${l}${t?`<div class="mb"><i style="width:${Math.min(100,v/t*100).toFixed(1)}%"></i></div>`:''}</div>`).join('');
+  $('msum').textContent=d===today()?'Hôm nay':nice(d);
+  $('meals').innerHTML=list.length?SLOTS.map(s=>{const it=list.filter(m=>(m.m||'Sáng')===s);if(!it.length)return'';
+    return `<div class="grp"><div class="gh"><b>${s}</b><span>${fmt(Math.round(sum(it,'kcal')))} kcal</span></div><ol>${it.map(m=>`<li><div class="food"><b>${esc(m.name)}</b><span class="k">${fmt(m.kcal)}</span><small>${esc(ustr(m.qty,m.unit))}</small><small>P ${fmt(m.p)} · C ${fmt(m.c)} · F ${fmt(m.f)}</small></div><button type="button" class="x" data-del="meals:${esc(m.id)}" aria-label="Xoá món">×</button></li>`).join('')}</ol></div>`}).join('')
+    :'<p class="empty">Chưa ghi món nào cho ngày này.</p>';
+  if(document.activeElement!==$('gk')&&document.activeElement!==$('gp')){$('gk').value=G.kcal??'';$('gp').value=G.p??''}
+  foodForm();
+}
+
+/* ---------- lịch sử ---------- */
+function hist(){
+  const fx=$('fex').value,all=sorted().filter(r=>!fx||r.ex===fx);
+  if(fx){
+    const by=new Map();all.forEach(r=>by.set(r.d,Math.max(by.get(r.d)||0,e1(r))));
+    const pts=[...by].sort((a,b)=>a[0]<b[0]?-1:1).slice(-12).filter(p=>p[1]>0),mx=Math.max(...pts.map(p=>p[1]),1);
+    $('prog').innerHTML=pts.length?`<h2>${esc(fx)}</h2><p>1RM ước tính tốt nhất mỗi buổi (kg), tính từ tạ × (1 + (rep + RIR)/30)</p>${pts.map(([d,v])=>`<div class="bar"><span>${short(d)}</span><span class="bt"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="bv">${fmt(Math.round(v*2)/2)}</span></div>`).join('')}`:'';
+  }else $('prog').innerHTML='';
+  const ds=[...new Set(all.map(r=>r.d))].sort().reverse();
+  $('hist').innerHTML=ds.length?ds.map(d=>{const s=all.filter(r=>r.d===d),g=group(s,'ex'),dy=s.find(r=>r.day)?.day,kc=sum(D.meals.filter(m=>m.d===d),'kcal');
+    return `<div class="day"><h3>${esc(nice(d))}${dy?' · Buổi '+esc(dy):''}<span>${s.length} set${kc?' · '+fmt(Math.round(kc))+' kcal':''}</span></h3>${[...g].map(([ex,ss])=>`<div class="hx"><b>${esc(ex)}</b><div class="chips">${ss.map(r=>`<button type="button" data-ed="${esc(r.id)}">${fmt(r.kg)}×${fmt(r.reps)}<small>${esc([tag(r),r.note].filter(Boolean).join(' · '))}</small></button>`).join('')}</div></div>`).join('')}</div>`}).join('')
+    :'<p class="empty" style="margin-top:14px">Chưa có lịch sử.</p>';
+}
+function asText(){
+  const fx=$('fex').value,all=sorted().filter(r=>!fx||r.ex===fx);
+  return [...new Set(all.map(r=>r.d))].sort().reverse().map(d=>d+'\n'+[...group(all.filter(r=>r.d===d),'ex')].map(([ex,ss])=>'- '+ex+': '+ss.map(r=>`${r.kg}kg×${r.reps}${r.rir!=null?' RIR'+r.rir:''}${r.rpe!=null?' RPE'+r.rpe:''}${r.note?' ('+r.note+')':''}`).join(', ')).join('\n')).join('\n\n');
+}
+
+/* ---------- sao lưu ---------- */
+function lastBk(){try{return +localStorage.getItem(KB)||0}catch{return 0}}
+function remind(){
+  const n=D.sets.length+D.meals.length,lb=lastBk(),days=lb?Math.floor((Date.now()-lb)/864e5):null;
+  $('bkinfo').textContent=lb?`Lần sao lưu gần nhất: ${new Date(lb).toLocaleDateString('vi-VN')}. Dữ liệu chỉ nằm trên máy này, nên cất file sao lưu vào Files hoặc iCloud Drive.`:'Dữ liệu chỉ nằm trên máy này. Thỉnh thoảng xuất file sao lưu và cất vào Files hoặc iCloud Drive.';
+  const show=n>=10&&(days==null||days>=7);
+  $('remind').hidden=!show;
+  if(show)$('rmsg').textContent=days==null?`Bạn đã có ${n} mục nhưng chưa sao lưu lần nào.`:`Đã ${days} ngày chưa sao lưu.`;
+}
+async function giveFile(name,text,type){
+  const blob=new Blob([text],{type});
+  try{
+    const file=new File([blob],name,{type});
+    if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:name});return true}
+  }catch(e){if(e?.name==='AbortError')return false}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return true;
+}
+async function exportJson(){
+  const data={app:'so-tap',v:1,exported:new Date().toISOString(),...D};
+  if(await giveFile(`so-tap-backup-${today()}.json`,JSON.stringify(data),'application/json')){try{localStorage.setItem(KB,Date.now())}catch{}remind();toast('Đã xuất file sao lưu')}
+}
+function csvCell(v){v=String(v??'');return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+async function exportCsv(){
+  const rows=[['Ngày','Buổi','Bài tập','Tạ (kg)','Rep','RIR','RPE','Ghi chú'],...sorted().map(r=>[r.d,r.day,r.ex,r.kg,r.reps,r.rir,r.rpe,r.note])];
+  const mrows=[['Ngày','Bữa','Món','Lượng','Đơn vị','kcal','Protein','Carb','Fat'],...D.meals.slice().sort((a,b)=>a.ts-b.ts).map(m=>[m.d,m.m,m.name,m.qty,m.unit,m.kcal,m.p,m.c,m.f])];
+  const text='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\n')+(D.meals.length?'\n\n'+mrows.map(r=>r.map(csvCell).join(',')).join('\n'):'');
+  if(await giveFile(`so-tap-${today()}.csv`,text,'text/csv'))toast('Đã xuất CSV');
+}
+async function importJson(file){
+  let data;try{data=JSON.parse(await file.text())}catch{toast('File không đọc được');return}
+  if(!data||data.app!=='so-tap'||!Array.isArray(data.sets)){toast('Đây không phải file sao lưu của Sổ tập');return}
+  const cnt={};let add=0;
+  for(const n in K){const inc=Array.isArray(data[n])?data[n].filter(x=>x&&typeof x.id==='string'):[];cnt[n]=inc.length;
+    const map=new Map(D[n].map(x=>[x.id,x]));inc.forEach(x=>{if(!map.has(x.id))add++;map.set(x.id,x)});D[n]=[...map.values()];}
+  if(!confirm(`Nhập ${cnt.sets} set, ${cnt.meals} món ăn từ file?\nMục trùng sẽ được cập nhật, dữ liệu khác trên máy giữ nguyên.`)){load();return}
+  for(const n in K)save(n);render();toast(`Đã nhập, thêm mới ${add} mục`);
+}
+
+/* ---------- sự kiện ---------- */
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ex=$('ex').value.trim(),reps=num($('reps').value);
+  if(!ex||reps==null){toast('Cần tên bài tập và số rep');return}
+  const old=editing&&D.sets.find(r=>r.id===editing),d=$('d').value||today();
+  const r={id:old?old.id:uid(),d,day:$('day').value,ex,kg:num($('kg').value)??0,reps,rir:num($('rir').value),rpe:num($('rpe').value),note:$('note').value.trim(),ts:old?old.ts:Date.now()};
+  const n=D.sets.filter(x=>x.d===d&&same(x.ex,ex)&&x.id!==r.id).length+1;
+  $('note').value='';put('sets',r);
+  toast(old?'Đã cập nhật set':`Đã lưu set ${n} · ${ex}`);
+  if(old)stopEdit();saveForm();
+});
+$('mf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('fd').value.trim(),q=num($('fq').value),fd=findFood(name);
+  if(!name||!q){toast('Cần tên món và lượng');return}
+  const base={id:uid(),d:$('md').value||today(),m:$('fm').value,ts:Date.now()};
+  if(fd){put('meals',{...base,name:fd.name,qty:q,unit:fd.unit,...calc(fd,q)});toast(`Đã thêm ${fd.name}`)}
+  else{
+    const k=num($('mk').value);if(k==null){toast('Nhập calo cho món mới');return}
+    const o={name,qty:q,unit:'phần',kcal:Math.round(k),p:r1(num($('mp').value)??0),c:r1(num($('mc').value)??0),f:r1(num($('mfat').value)??0)};
+    put('meals',{...base,...o});
+    if($('fsave').checked)put('foods',{id:uid(),name,unit:'phần',base:q,kcal:o.kcal,p:o.p,c:o.c,f:o.f});
+    ['mk','mp','mc','mfat'].forEach(i=>$(i).value='');toast(`Đã thêm ${name}`);
+  }
+  $('fd').value='';$('fq').value='';lastFood='';foodForm();saveForm();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab)setTab(b.dataset.tab);
+  else if(b.dataset.go){$('d').value=b.dataset.go;render();saveForm()}
+  else if(b.dataset.st){let[f,s]=b.dataset.st.split(','),el=$(f),cap=f==='rir'||f==='rpe'?10:99999;
+    if(f==='fq'){const u=$('fu').textContent;s=(u==='g'||u==='ml'?10:0.5)*Math.sign(s)}
+    el.value=Math.min(cap,Math.max(0,+((num(el.value)??0)+ +s).toFixed(2)));el.dispatchEvent(new Event('input',{bubbles:true}))}
+  else if(b.dataset.ed){const r=D.sets.find(x=>x.id===b.dataset.ed);if(r)loadSet(r,true)}
+  else if(b.dataset.del){const[n,id]=b.dataset.del.split(':'),r=D[n].find(x=>x.id===id);if(r){lastDel={n,r};if(editing===id)stopEdit();del(n,id);toast(n==='sets'?'Đã xoá set':'Đã xoá món',true)}}
+  else if(b.id==='undo'&&lastDel){put(lastDel.n,lastDel.r);lastDel=null;toast('Đã khôi phục')}
+  else if(b.id==='useprev'){const r=D.sets.find(x=>x.id===b.dataset.id);if(r)loadSet(r,false)}
+  else if(b.id==='cancel'){stopEdit();$('note').value=''}
+  else if(b.id==='gsave'){put('cfg',{id:'goal',kcal:num($('gk').value),p:num($('gp').value)});toast('Đã lưu mục tiêu')}
+  else if(b.id==='exjson'||b.id==='rbk')exportJson();
+  else if(b.id==='excsv')exportCsv();
+  else if(b.id==='copy'){const t=asText();if(!t){toast('Chưa có gì để sao chép');return}navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép lịch sử'),()=>toast('Không sao chép được'))}
+});
+$('imfile').addEventListener('change',e=>{const f=e.target.files?.[0];e.target.value='';if(f)importJson(f)});
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if((id==='rir'||id==='rpe')&&$('link').checked){const v=num(e.target.value),o=$(id==='rir'?'rpe':'rir');o.value=v==null?'':Math.min(10,Math.max(0,10-v))}
+  if(id==='ex')prev();
+  if(id==='d')render();
+  if(id==='fex')hist();
+  if(id==='md')meals();
+  if(id==='fd'||id==='fq')foodForm();
+  saveForm();
+},true);
+addEventListener('storage',e=>{if(Object.values(K).includes(e.key)){load();render()}});
+
+/* ---------- khởi động ---------- */
+load();
+try{const s=JSON.parse(localStorage.getItem(KF)||'{}');if(s.f)F.forEach(i=>{const el=$(i);if(el&&i in s.f){if(el.type==='checkbox')el.checked=s.f[i];else el.value=s.f[i]}});if(s.tab)tab=s.tab}catch{}
+$('d').value=today();$('md').value=today();$('fm').value=slotNow();
+lastFood=findFood($('fd').value)?.name||'';
+setTab(tab);render();
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
