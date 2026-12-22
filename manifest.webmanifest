@@ -1,8 +1,8 @@
 {
-  "name": "Sổ tập",
-  "short_name": "Sổ tập",
-  "description": "Log bài tập, mức tạ, rep, RIR, RPE và bữa ăn.",
-  "lang": "vi",
+  "name": "Lift Log",
+  "short_name": "Lift Log",
+  "description": "Log your lifts, reps, RIR, RPE and food.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

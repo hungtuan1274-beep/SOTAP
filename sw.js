@@ -1,5 +1,5 @@
 // Cho app chạy được khi không có mạng. Mỗi lần sửa app, tăng số phiên bản bên dưới.
-const V = 'so-tap-v3';
+const V = 'so-tap-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

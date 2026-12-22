@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sổ tập</title>
+<title>Lift Log</title>
 <meta name="theme-color" content="#050608">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Sổ tập">
+<meta name="apple-mobile-web-app-title" content="Lift Log">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -36,7 +36,7 @@ h1 span{color:var(--acc)}
 #remind{margin-top:10px;background:var(--accs);border-radius:10px;padding:10px 12px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 #remind button{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:6px 12px;min-height:36px;font-weight:600;font-size:14px;white-space:nowrap}
 
-/* dải ngày + lịch tháng */
+/* day strip + month calendar */
 .dhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
 .dhead b{font-size:15px}
 .dhead button{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;min-height:36px;font-size:14px;font-weight:600}
@@ -70,7 +70,7 @@ h1 span{color:var(--acc)}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--acc)}
 .legend span.r::before{background:var(--rest)}
 
-/* màn hình ngày */
+/* day screen */
 .dtitle{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:18px 0 10px;flex-wrap:wrap}
 .dtitle h2{font-size:32px}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
@@ -133,7 +133,7 @@ input,select{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border:1
 .dl{font-size:14px;color:var(--mut)}
 .dl b{color:var(--ink)}
 
-/* gợi ý tạ */
+/* weight suggestion */
 #sug:empty{display:none}
 .sug{border-radius:12px;padding:12px 14px;background:var(--bg);border:1.5px solid var(--line);display:grid;gap:6px}
 .sug.up{border-color:var(--ok);background:var(--oks)}
@@ -176,7 +176,7 @@ li.on{background:var(--accs)}
 h2{font-size:30px}
 .sec span{font-size:14px;color:var(--mut)}
 
-/* bữa ăn */
+/* food */
 .tot{background:var(--iron);color:var(--chalk);border-radius:16px;padding:16px;margin-top:14px}
 .tot .big{font-size:56px}
 .tot .big small{font-size:22px;color:#b9b9b3;margin-left:4px}
@@ -194,7 +194,7 @@ h2{font-size:30px}
 .food .k{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;text-align:right}
 .food small{color:var(--mut);font-size:13px}
 
-/* tiến độ */
+/* progress */
 .hbar{display:flex;gap:8px;margin-top:14px}
 .hbar select{flex:1}
 .hbar button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;min-height:46px;font-weight:600;white-space:nowrap}
@@ -225,94 +225,94 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
 </style></head><body>
 
 <header><div class="wrap">
-  <h1>Sổ <span>tập</span></h1>
+  <h1>Lift <span>Log</span></h1>
   <div class="stat" id="stat"></div>
 </div></header>
 
 <div class="wrap">
   <div class="tabs" role="tablist">
-    <button role="tab" id="t-day" data-tab="day" aria-selected="true">Nhật ký</button>
-    <button role="tab" id="t-log" data-tab="log" aria-selected="false">Tập</button>
-    <button role="tab" id="t-meal" data-tab="meal" aria-selected="false">Ăn</button>
-    <button role="tab" id="t-prog" data-tab="prog" aria-selected="false">Tiến độ</button>
+    <button role="tab" id="t-day" data-tab="day" aria-selected="true">Day</button>
+    <button role="tab" id="t-log" data-tab="log" aria-selected="false">Workout</button>
+    <button role="tab" id="t-meal" data-tab="meal" aria-selected="false">Food</button>
+    <button role="tab" id="t-prog" data-tab="prog" aria-selected="false">Progress</button>
   </div>
-  <div id="remind" hidden><span id="rmsg"></span><button type="button" id="rbk">Sao lưu</button></div>
+  <div id="remind" hidden><span id="rmsg"></span><button type="button" id="rbk">Back up</button></div>
 
   <div id="dates">
-    <div class="dhead"><b id="mlabel"></b><button type="button" id="calbtn">Lịch tháng</button></div>
-    <div class="strip" id="strip" aria-label="Chọn ngày"></div>
+    <div class="dhead"><b id="mlabel"></b><button type="button" id="calbtn">Month view</button></div>
+    <div class="strip" id="strip" aria-label="Pick a day"></div>
     <div class="cal" id="cal" hidden></div>
   </div>
 </div>
 
-<!-- NHẬT KÝ: mọi thứ của một ngày -->
+<!-- DAY: everything about one day -->
 <main class="wrap" id="p-day">
   <div class="dtitle"><h2 id="dname"></h2><span id="dchip"></span></div>
   <div class="kpis" id="kpis"></div>
 
   <div class="blk">
-    <div class="bh"><h3>Tập</h3><button type="button" data-tab="log">+ Ghi set</button></div>
+    <div class="bh"><h3>Workout</h3><button type="button" data-tab="log">+ Log set</button></div>
     <div id="dsets"></div>
   </div>
 
   <div class="blk">
-    <div class="bh"><h3>Ăn</h3><button type="button" data-tab="meal">+ Món ăn</button></div>
+    <div class="bh"><h3>Food</h3><button type="button" data-tab="meal">+ Add food</button></div>
     <div id="dmeals"></div>
   </div>
 
   <div class="blk">
-    <div class="bh"><h3>Vận động &amp; nghỉ</h3></div>
+    <div class="bh"><h3>Activity &amp; rest</h3></div>
     <div class="bb act">
       <div class="row">
-        <div><label for="steps">Bước chân</label><input id="steps" type="number" inputmode="numeric" min="0" placeholder="VD: 8000"></div>
-        <div><label for="bw">Cân nặng (kg)</label><input id="bw" type="number" inputmode="decimal" min="0" step="0.1" placeholder="tuỳ chọn"></div>
-        <button type="button" id="savestep">Lưu</button>
+        <div><label for="steps">Steps</label><input id="steps" type="number" inputmode="numeric" min="0" placeholder="e.g. 8000"></div>
+        <div><label for="bw">Body weight (kg)</label><input id="bw" type="number" inputmode="decimal" min="0" step="0.1" placeholder="optional"></div>
+        <button type="button" id="savestep">Save</button>
       </div>
       <div>
         <label>Cardio</label>
         <div id="clist"></div>
         <div class="row" style="margin-top:6px">
-          <div style="flex:1.3"><select id="ctype" aria-label="Loại cardio"><option>Đi bộ</option><option>Đi bộ dốc</option><option>Chạy bộ</option><option>Đạp xe</option><option>Leo cầu thang</option><option>Bơi</option><option>Khác</option></select></div>
-          <div><input id="cmin" type="number" inputmode="numeric" min="0" placeholder="Phút" aria-label="Số phút"></div>
-          <button type="button" id="addc">Thêm</button>
+          <div style="flex:1.3"><select id="ctype" aria-label="Cardio type"><option>Walking</option><option>Incline walk</option><option>Running</option><option>Cycling</option><option>Stair climber</option><option>Swimming</option><option>Other</option></select></div>
+          <div><input id="cmin" type="number" inputmode="numeric" min="0" placeholder="Min" aria-label="Minutes"></div>
+          <button type="button" id="addc">Add</button>
         </div>
-        <input id="cnote" placeholder="Ghi chú cardio, VD: dốc 10, tốc 5" style="margin-top:6px" aria-label="Ghi chú cardio">
+        <input id="cnote" placeholder="Cardio note, e.g. incline 10, speed 5" style="margin-top:6px" aria-label="Cardio note">
       </div>
       <div>
-        <label>Ngày nghỉ</label>
+        <label>Rest day</label>
         <div class="restbtn" id="restbtn"></div>
       </div>
-      <div><label for="dnote">Ghi chú ngày</label><input id="dnote" placeholder="VD: ngủ ít, đau vai nhẹ"></div>
+      <div><label for="dnote">Day note</label><input id="dnote" placeholder="e.g. slept badly, sore shoulder"></div>
     </div>
   </div>
 </main>
 
-<!-- TẬP -->
+<!-- WORKOUT -->
 <section class="wrap" id="p-log" hidden>
 <form id="f" autocomplete="off">
-  <div class="dl">Ghi cho ngày <b id="ldate"></b></div>
-  <div class="ex"><label for="ex">Bài tập</label><input id="ex" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ để tìm, VD: pulldown, ép ngực"><div id="exr" class="exr" hidden></div><div id="exok" class="exok" hidden></div></div>
+  <div class="dl">Logging for <b id="ldate"></b></div>
+  <div class="ex"><label for="ex">Exercise</label><input id="ex" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type to search, e.g. pulldown, chest press"><div id="exr" class="exr" hidden></div><div id="exok" class="exok" hidden></div></div>
   <div id="sug"></div>
   <div class="g2">
-    <div><label for="kg">Mức tạ (kg)</label><div class="st"><button type="button" data-st="kg,-1" aria-label="Giảm tạ">−</button><input id="kg" type="number" inputmode="decimal" step="0.25" min="0" placeholder="0"><button type="button" data-st="kg,1" aria-label="Tăng tạ">+</button></div></div>
-    <div><label for="reps">Số rep</label><div class="st"><button type="button" data-st="reps,-1" aria-label="Giảm rep">−</button><input id="reps" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"><button type="button" data-st="reps,1" aria-label="Tăng rep">+</button></div></div>
-    <div><label for="rir">RIR</label><div class="st"><button type="button" data-st="rir,-1" aria-label="Giảm RIR">−</button><input id="rir" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rir,1" aria-label="Tăng RIR">+</button></div></div>
-    <div><label for="rpe">RPE</label><div class="st"><button type="button" data-st="rpe,-0.5" aria-label="Giảm RPE">−</button><input id="rpe" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rpe,0.5" aria-label="Tăng RPE">+</button></div></div>
+    <div><label for="kg">Weight (kg)</label><div class="st"><button type="button" data-st="kg,-1" aria-label="Less weight">−</button><input id="kg" type="number" inputmode="decimal" step="0.25" min="0" placeholder="0"><button type="button" data-st="kg,1" aria-label="More weight">+</button></div></div>
+    <div><label for="reps">Reps</label><div class="st"><button type="button" data-st="reps,-1" aria-label="Fewer reps">−</button><input id="reps" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"><button type="button" data-st="reps,1" aria-label="More reps">+</button></div></div>
+    <div><label for="rir">RIR</label><div class="st"><button type="button" data-st="rir,-1" aria-label="Lower RIR">−</button><input id="rir" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rir,1" aria-label="Higher RIR">+</button></div></div>
+    <div><label for="rpe">RPE</label><div class="st"><button type="button" data-st="rpe,-0.5" aria-label="Lower RPE">−</button><input id="rpe" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rpe,0.5" aria-label="Higher RPE">+</button></div></div>
   </div>
-  <label class="chk"><input type="checkbox" id="side"> Tạ mỗi bên (máy cắm bánh tạ, ghi kiểu 50+50)</label>
-  <label class="chk"><input type="checkbox" id="link" checked> Tự tính RPE = 10 − RIR</label>
+  <label class="chk"><input type="checkbox" id="side"> Weight per side (plate-loaded, shown as 50+50)</label>
+  <label class="chk"><input type="checkbox" id="link" checked> Auto RPE = 10 − RIR</label>
   <div class="g2">
-    <div><label for="stype">Loại set</label><select id="stype"><option value="">Set thường</option><option value="drop">Drop set</option><option value="rp">Rest-pause</option><option value="warm">Khởi động</option></select></div>
-    <div><label for="day">Buổi</label><select id="day"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>Khác</option></select></div>
+    <div><label for="stype">Set type</label><select id="stype"><option value="">Normal</option><option value="drop">Drop set</option><option value="rp">Rest-pause</option><option value="warm">Warm-up</option></select></div>
+    <div><label for="day">Session</label><select id="day"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>Other</option></select></div>
   </div>
-  <div><label for="note">Ghi chú (tuỳ chọn)</label><input id="note" placeholder="VD: tempo 3-1-1, ghế số 4"></div>
-  <div class="acts"><button id="save" class="go" type="submit">Lưu set</button><button id="cancel" class="ghost" type="button" hidden>Huỷ sửa</button></div>
+  <div><label for="note">Note (optional)</label><input id="note" placeholder="e.g. tempo 3-1-1, seat 4"></div>
+  <div class="acts"><button id="save" class="go" type="submit">Save set</button><button id="cancel" class="ghost" type="button" hidden>Cancel edit</button></div>
 </form>
-<div class="sec"><h2>Đã tập</h2><span id="lsum"></span></div>
+<div class="sec"><h2>Sets logged</h2><span id="lsum"></span></div>
 <div id="today"></div>
 </section>
 
-<!-- ĂN -->
+<!-- FOOD -->
 <section class="wrap" id="p-meal" hidden>
   <div class="tot">
     <div class="big"><span id="kc">0</span><small id="kgoal">kcal</small></div>
@@ -320,62 +320,62 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
     <div class="mac" id="mac"></div>
   </div>
   <form id="mf" autocomplete="off">
-    <div class="dl">Ghi cho ngày <b id="mdate"></b></div>
-    <div class="ex"><label for="fd">Món ăn</label><input id="fd" list="fdl" placeholder="VD: Ức gà, Cơm trắng, Phở bò"><datalist id="fdl"></datalist></div>
+    <div class="dl">Logging for <b id="mdate"></b></div>
+    <div class="ex"><label for="fd">Food</label><input id="fd" list="fdl" placeholder="e.g. Chicken breast, White rice, Pho"><datalist id="fdl"></datalist></div>
     <div id="fhint" class="hint"></div>
     <div class="g2">
-      <div><label for="fq">Lượng</label><div class="st"><button type="button" data-st="fq,-1" aria-label="Giảm lượng">−</button><input id="fq" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><button type="button" data-st="fq,1" aria-label="Tăng lượng">+</button></div><div class="fu" id="fu">phần</div></div>
-      <div><label for="fm">Bữa</label><select id="fm"><option>Sáng</option><option>Trưa</option><option>Phụ</option><option>Tối</option></select></div>
+      <div><label for="fq">Amount</label><div class="st"><button type="button" data-st="fq,-1" aria-label="Less">−</button><input id="fq" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><button type="button" data-st="fq,1" aria-label="More">+</button></div><div class="fu" id="fu">serving</div></div>
+      <div><label for="fm">Meal</label><select id="fm"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select></div>
     </div>
     <div id="man" hidden>
-      <label>Món mới: nhập dinh dưỡng cho lượng ở trên</label>
+      <label>New food: enter nutrition for the amount above</label>
       <div class="g4">
         <div><label for="mk">kcal</label><input id="mk" type="number" inputmode="decimal" min="0"></div>
         <div><label for="mp">Protein</label><input id="mp" type="number" inputmode="decimal" min="0"></div>
         <div><label for="mc">Carb</label><input id="mc" type="number" inputmode="decimal" min="0"></div>
         <div><label for="mfat">Fat</label><input id="mfat" type="number" inputmode="decimal" min="0"></div>
       </div>
-      <label class="chk"><input type="checkbox" id="fsave" checked> Lưu vào "Món của tôi" để lần sau tự tính</label>
+      <label class="chk"><input type="checkbox" id="fsave" checked> Save to "My foods" so it auto-calculates next time</label>
     </div>
-    <div class="acts"><button class="go" type="submit">Thêm món</button></div>
+    <div class="acts"><button class="go" type="submit">Add food</button></div>
   </form>
-  <div class="sec"><h2>Đã ăn</h2><span id="msum"></span></div>
+  <div class="sec"><h2>Eaten</h2><span id="msum"></span></div>
   <div id="meals"></div>
-  <p style="font-size:13px;color:var(--mut);margin:12px 0 0">Calo của món có sẵn là số trung bình ước tính; món quán ăn có thể chênh 20–30%.</p>
+  <p style="font-size:13px;color:var(--mut);margin:12px 0 0">Built-in foods use average estimates; restaurant dishes can be off by 20–30%.</p>
 </section>
 
-<!-- TIẾN ĐỘ -->
+<!-- PROGRESS -->
 <section class="wrap" id="p-prog" hidden>
-  <div class="hbar"><select id="fex" aria-label="Chọn bài tập"><option value="">Tất cả bài tập</option></select><button type="button" id="copy">Sao chép</button></div>
+  <div class="hbar"><select id="fex" aria-label="Pick an exercise"><option value="">All exercises</option></select><button type="button" id="copy">Copy</button></div>
   <div id="prog"></div>
   <div id="hist"></div>
 
   <div class="card">
-    <h2 style="font-size:26px">Mục tiêu</h2>
+    <h2 style="font-size:26px">Goals</h2>
     <div class="g2">
-      <div><label for="gk">Calo mỗi ngày</label><input id="gk" type="number" inputmode="numeric" min="0" placeholder="VD: 2500"></div>
-      <div><label for="gp">Protein (g)</label><input id="gp" type="number" inputmode="numeric" min="0" placeholder="VD: 150"></div>
-      <div><label for="gw">Buổi tập mỗi tuần</label><input id="gw" type="number" inputmode="numeric" min="1" max="7" placeholder="3"></div>
-      <div><label for="gs">Bước chân mỗi ngày</label><input id="gs" type="number" inputmode="numeric" min="0" placeholder="VD: 8000"></div>
+      <div><label for="gk">Calories per day</label><input id="gk" type="number" inputmode="numeric" min="0" placeholder="e.g. 2500"></div>
+      <div><label for="gp">Protein (g)</label><input id="gp" type="number" inputmode="numeric" min="0" placeholder="e.g. 150"></div>
+      <div><label for="gw">Workouts per week</label><input id="gw" type="number" inputmode="numeric" min="1" max="7" placeholder="3"></div>
+      <div><label for="gs">Steps per day</label><input id="gs" type="number" inputmode="numeric" min="0" placeholder="e.g. 8000"></div>
     </div>
-    <div class="acts"><button type="button" class="ghost" id="gsave" style="flex:1;min-height:46px">Lưu mục tiêu</button></div>
+    <div class="acts"><button type="button" class="ghost" id="gsave" style="flex:1;min-height:46px">Save goals</button></div>
   </div>
 
   <div class="card bk">
-    <h2>Sao lưu</h2>
+    <h2>Backup</h2>
     <p id="bkinfo"></p>
     <div class="acts">
-      <button type="button" class="ghost" id="exjson">Xuất file sao lưu</button>
-      <button type="button" class="ghost" id="excsv">Xuất CSV (Excel)</button>
+      <button type="button" class="ghost" id="exjson">Export backup file</button>
+      <button type="button" class="ghost" id="excsv">Export CSV (Excel)</button>
     </div>
     <div class="acts">
-      <label class="ghost lbl" for="imfile" style="flex:1;min-height:48px">Nhập file sao lưu</label>
+      <label class="ghost lbl" for="imfile" style="flex:1;min-height:48px">Import backup file</label>
       <input type="file" id="imfile" accept=".json,application/json" class="vh">
     </div>
   </div>
 </section>
 
-<div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button" hidden>Hoàn tác</button></div>
+<div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button" hidden>Undo</button></div>
 <footer></footer>
 
 <script>
@@ -388,154 +388,154 @@ const today=()=>ymd(new Date());
 const pd=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d)};
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diffD=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
-const WD=['CN','T2','T3','T4','T5','T6','T7'];
-// [tên, đơn vị, lượng gốc, kcal, protein, carb, fat] — số trung bình ước tính
-const FOODS=[['Ức gà (chín)','g',100,165,31,0,3.6],['Đùi gà bỏ da (chín)','g',100,209,26,0,11],['Thịt bò nạc (chín)','g',100,217,26,0,12],['Thịt heo nạc (chín)','g',100,242,27,0,14],['Cá hồi (chín)','g',100,206,22,0,12],['Cá basa (chín)','g',100,130,19,0,6],['Tôm (chín)','g',100,99,24,0.2,0.3],['Đậu phụ','g',100,76,8,1.9,4.8],['Trứng gà','quả',1,72,6.3,0.4,4.8],['Lòng trắng trứng','quả',1,17,3.6,0.2,0.1],['Cơm trắng','g',100,130,2.7,28,0.3],['Cơm trắng (chén)','chén',1,200,4,44,0.4],['Khoai lang luộc','g',100,86,1.6,20,0.1],['Yến mạch','g',100,389,16.9,66,6.9],['Bánh mì sandwich','lát',1,75,2.5,13,1],['Bánh mì thịt','ổ',1,450,18,50,18],['Phở bò','tô',1,450,25,55,12],['Bún bò Huế','tô',1,480,25,60,15],['Bún chả','phần',1,550,25,65,20],['Cơm tấm sườn','đĩa',1,650,30,80,22],['Cơm gà','đĩa',1,600,32,75,18],['Hủ tiếu','tô',1,420,20,58,10],['Bánh cuốn','đĩa',1,380,13,60,9],['Xôi','gói',1,400,8,75,8],['Mì gói','gói',1,350,7,50,14],['Rau luộc','g',100,30,2,5,0.3],['Bông cải xanh','g',100,34,2.8,7,0.4],['Chuối','quả',1,105,1.3,27,0.4],['Táo','quả',1,95,0.5,25,0.3],['Sữa tươi không đường','ml',100,62,3.2,4.8,3.3],['Sữa chua','hũ',1,100,3.5,15,3],['Whey protein','muỗng',1,120,24,3,1.5],['Bơ đậu phộng','muỗng',1,95,4,3,8],['Hạnh nhân','g',100,579,21,22,50],['Dầu ăn','muỗng canh',1,120,0,0,14],['Cà phê sữa đá','ly',1,150,2,25,4],['Trà sữa trân châu','ly',1,450,4,75,14],['Nước ngọt có ga','lon',1,140,0,39,0],['Bia','lon',1,150,1.6,13,0]];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+// [name, unit, base amount, kcal, protein, carbs, fat] — average estimates
+const FOODS=[["Chicken breast (cooked)","g",100,165,31,0,3.6],["Chicken thigh, skinless (cooked)","g",100,209,26,0,11],["Lean beef (cooked)","g",100,217,26,0,12],["Lean pork (cooked)","g",100,242,27,0,14],["Salmon (cooked)","g",100,206,22,0,12],["Basa fish (cooked)","g",100,130,19,0,6],["Shrimp (cooked)","g",100,99,24,0.2,0.3],["Tofu","g",100,76,8,1.9,4.8],["Egg","pc",1,72,6.3,0.4,4.8],["Egg white","pc",1,17,3.6,0.2,0.1],["White rice","g",100,130,2.7,28,0.3],["White rice (bowl)","bowl",1,200,4,44,0.4],["Boiled sweet potato","g",100,86,1.6,20,0.1],["Oats","g",100,389,16.9,66,6.9],["Sandwich bread","slice",1,75,2.5,13,1],["Banh mi (pork)","pc",1,450,18,50,18],["Pho (beef)","bowl",1,450,25,55,12],["Bun bo Hue","bowl",1,480,25,60,15],["Bun cha","serving",1,550,25,65,20],["Com tam (broken rice, pork chop)","plate",1,650,30,80,22],["Com ga (chicken rice)","plate",1,600,32,75,18],["Hu tieu","bowl",1,420,20,58,10],["Banh cuon","plate",1,380,13,60,9],["Xoi (sticky rice)","pack",1,400,8,75,8],["Instant noodles","pack",1,350,7,50,14],["Boiled vegetables","g",100,30,2,5,0.3],["Broccoli","g",100,34,2.8,7,0.4],["Banana","pc",1,105,1.3,27,0.4],["Apple","pc",1,95,0.5,25,0.3],["Unsweetened milk","ml",100,62,3.2,4.8,3.3],["Yogurt","cup",1,100,3.5,15,3],["Whey protein","scoop",1,120,24,3,1.5],["Peanut butter","tbsp",1,95,4,3,8],["Almonds","g",100,579,21,22,50],["Cooking oil","tbsp",1,120,0,0,14],["Iced milk coffee","glass",1,150,2,25,4],["Bubble milk tea","glass",1,450,4,75,14],["Soda","can",1,140,0,39,0],["Beer","can",1,150,1.6,13,0]];
 const K={sets:'soTap.v1',meals:'soTap.meals',foods:'soTap.foods',cfg:'soTap.cfg',days:'soTap.days'},KB='soTap.lastBackup',KF='soTap.form2';
 const D={sets:[],meals:[],foods:[],cfg:[],days:[]};
-const SLOTS=['Sáng','Trưa','Phụ','Tối'];
-const STYPE={drop:'drop set',rp:'rest-pause',warm:'khởi động'};
+const SLOTS=['Breakfast','Lunch','Snack','Dinner'];
+const STYPE={drop:'drop set',rp:'rest-pause',warm:'warm-up'};
 const F=['ex','kg','reps','rir','rpe','side','link','stype','day','note','fex','fd','fq','fm','mk','mp','mc','mfat','fsave'];
 let sel=today(),tab='day',calOpen=false,calM=null,editing=null,lastDel=null,tt,lastFood='',PRS=new Set();
 const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const r1=n=>Math.round(n*10)/10;
-const fmt=n=>n==null||isNaN(n)?'–':(+n).toLocaleString('vi-VN',{maximumFractionDigits:2});
+const fmt=n=>n==null||isNaN(n)?'–':(+n).toLocaleString('en-US',{maximumFractionDigits:2});
 const fw=(kg,side)=>side?`${fmt(kg)}+${fmt(kg)}`:fmt(kg);
 const setTxt=r=>`${fw(r.kg,r.side)} × ${fmt(r.reps)}`;
 const tag=r=>[r.rir!=null?'RIR '+fmt(r.rir):'',r.rpe!=null?'RPE '+fmt(r.rpe):'',STYPE[r.st]||''].filter(Boolean).join(' · ');
 const same=(a,b)=>String(a).trim().toLowerCase()===String(b).trim().toLowerCase();
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const slotNow=()=>{const h=new Date().getHours();return h<10?'Sáng':h<14?'Trưa':h<17?'Phụ':'Tối'};
+const slotNow=()=>{const h=new Date().getHours();return h<10?'Breakfast':h<14?'Lunch':h<17?'Snack':'Dinner'};
 const cfg=id=>D.cfg.find(x=>x.id===id)||{};
 const goal=()=>cfg('goal');
 const dayDoc=d=>D.days.find(x=>x.id===d)||{id:d};
 const sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0);
-const nice=d=>{const x=pd(d);return `${WD[x.getDay()]}, ${x.getDate()}/${x.getMonth()+1}`};
-const niceL=d=>d===today()?'Hôm nay':d===addD(today(),-1)?'Hôm qua':nice(d);
+const nice=d=>{const x=pd(d);return `${WD[x.getDay()]}, ${MON[x.getMonth()]} ${x.getDate()}`};
+const niceL=d=>d===today()?'Today':d===addD(today(),-1)?'Yesterday':nice(d);
 const isWork=r=>r.st!=='warm';
 
 function toast(msg,undo){$('tmsg').textContent=msg;$('undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:2400)}
 
-/* ================= DANH SÁCH BÀI TẬP ================= */
-// [tên, nhóm cơ, dụng cụ, cô lập(1)/bài lớn(0), cách gọi khác]
-// dụng cụ: bb tạ đòn · db tạ đơn · m máy · p máy cắm bánh tạ · c cáp · sm smith · bw thân người · kb kettlebell
+/* ================= EXERCISE LIBRARY ================= */
+// [name, muscle group, equipment, isolation(1)/compound(0), other names incl. Vietnamese]
+// equipment: bb barbell · db dumbbell · m machine stack · p plate-loaded · c cable · sm smith · bw bodyweight · kb kettlebell
 const LIB=[
-['Bench Press (Barbell)','Ngực','bb',0,'bench|bench press|flat bench|day nguc ta don|day nguc thanh'],
-['Incline Bench Press (Barbell)','Ngực','bb',0,'incline bench|incline bench press|day nguc tren ta don'],
-['Decline Bench Press (Barbell)','Ngực','bb',0,'decline bench|day nguc duoi ta don'],
-['Dumbbell Bench Press','Ngực','db',0,'db bench|dumbbell press|day nguc ta tay'],
-['Incline Dumbbell Press','Ngực','db',0,'incline db press|incline dumbbell bench|day nguc tren ta tay'],
-['Chest Press (Machine)','Ngực','m',0,'chest press|machine chest press|flat machine chest press|flat chest press|day nguc may'],
-['Incline Chest Press (Machine)','Ngực','m',0,'incline chest press|machine incline press|incline machine press|day nguc tren may'],
-['Decline Chest Press (Machine)','Ngực','m',0,'lower chest press|decline chest press|decline press|day nguc duoi may'],
-['Smith Machine Bench Press','Ngực','sm',0,'smith bench'],
-['Smith Machine Incline Press','Ngực','sm',0,'smith incline|smith incline press'],
-['Pec Deck (Machine Fly)','Ngực','m',1,'pec deck|machine fly|butterfly|chest fly machine|ep nguc may'],
-['Cable Fly','Ngực','c',1,'cable crossover|crossover|cable chest fly|ep nguc cap'],
-['Dumbbell Fly','Ngực','db',1,'db fly|bay nguc ta tay'],
-['Chest Dip','Ngực','bw',0,'dip nguc|chest dips'],
-['Push-up','Ngực','bw',0,'pushup|push up|hit dat'],
-['Lat Pulldown','Lưng','m',0,'pulldown|pull down|lat pull down|last pull down|lastpulldown|latpulldown|machine pulldown|wide pulldown|keo xo|keo xa'],
-['Close-Grip Pulldown','Lưng','m',0,'close grip pulldown|v bar pulldown|keo xo tay hep'],
-['Pull-up','Lưng','bw',0,'pullup|pull up|hit xa|xa don'],
-['Chin-up','Lưng','bw',0,'chinup|chin up|hit xa tay ngua'],
-['Assisted Pull-up (Machine)','Lưng','m',0,'assisted pullup|assisted pull up|hit xa may'],
-['Barbell Row','Lưng','bb',0,'bent over row|bb row|keo ta don cui nguoi'],
-['Dumbbell Row','Lưng','db',0,'one arm row|db row|single arm row|keo ta tay mot ben'],
-['T-Bar Row','Lưng','p',0,'tbar|t bar|tbar row|keo t bar'],
-['Seated Cable Row','Lưng','c',0,'cable row|seated row|keo cap ngoi'],
-['Low Row (Machine)','Lưng','m',0,'low row|machine low row|keo thap may'],
-['High Row (Machine)','Lưng','m',0,'high row|machine high row|machine highrow|machine highrow sa|keo cao may'],
-['Chest-Supported Row (Machine)','Lưng','m',0,'chest supported row|seal row|row machine'],
-['Straight-Arm Pulldown','Lưng','c',1,'straight arm pulldown|cable pullover'],
-['Pullover (Machine)','Lưng','m',1,'machine pullover|pullover'],
-['Deadlift','Lưng','bb',0,'conventional deadlift|keo dat'],
-['Rack Pull','Lưng','bb',0,'rack pulls'],
-['Back Extension','Lưng','bw',1,'hyperextension|hyper extension|ngua lung'],
-['Overhead Press (Barbell)','Vai','bb',0,'ohp|overhead press|military press|day vai ta don'],
-['Dumbbell Shoulder Press','Vai','db',0,'db shoulder press|day vai ta tay'],
-['Shoulder Press (Machine)','Vai','m',0,'shoulder press|machine shoulder press|day vai may'],
-['Smith Machine Shoulder Press','Vai','sm',0,'smith shoulder press'],
-['Arnold Press','Vai','db',0,'arnold'],
-['Lateral Raise (Dumbbell)','Vai','db',1,'lateral raise|side raise|dumbbell lateral raise|bay vai|bay vai ngang'],
-['Cable Lateral Raise','Vai','c',1,'cable lateral|bay vai cap'],
-['Lateral Raise (Machine)','Vai','m',1,'machine lateral raise|machine lateral|bay vai may'],
-['Rear Delt Fly (Machine)','Vai','m',1,'reverse pec deck|rear delt machine|machine rear delt|vai sau may'],
-['Rear Delt Fly (Dumbbell)','Vai','db',1,'rear delt fly|bent over lateral raise|vai sau ta tay'],
-['Face Pull','Vai','c',1,'facepull|keo mat'],
-['Front Raise','Vai','db',1,'nang vai truoc|vai truoc'],
-['Upright Row','Vai','bb',0,'keo dung'],
-['Shrug','Vai','db',1,'shrugs|nhun vai|cau vai'],
-['Barbell Curl','Tay trước','bb',1,'bb curl|cuon ta don'],
-['EZ-Bar Curl','Tay trước','bb',1,'ez curl|ez bar curl|cuon ta chu w'],
-['Dumbbell Curl','Tay trước','db',1,'db curl|bicep curl|biceps curl|curl|cuon ta tay|cuon tay'],
-['Hammer Curl','Tay trước','db',1,'hammer|cuon bua'],
-['Incline Dumbbell Curl','Tay trước','db',1,'incline curl'],
-['Preacher Curl','Tay trước','m',1,'preacher|scott curl|cuon ghe cong'],
-['Cable Curl','Tay trước','c',1,'cuon cap'],
-['Bicep Curl (Machine)','Tay trước','m',1,'machine curl|machine bicep curl|cuon tay may'],
-['Concentration Curl','Tay trước','db',1,'concentration'],
-['Tricep Pushdown','Tay sau','c',1,'pushdown|triceps pushdown|rope pushdown|ep tay sau cap'],
-['Overhead Cable Extension','Tay sau','c',1,'overhead tricep extension|cable overhead extension|tay sau qua dau cap'],
-['Overhead Dumbbell Extension','Tay sau','db',1,'overhead dumbbell extension|tay sau qua dau ta tay'],
-['Skull Crusher','Tay sau','bb',1,'skullcrusher|lying tricep extension|nam ep tay sau'],
-['Close-Grip Bench Press','Tay sau','bb',0,'close grip bench|day nguc tay hep'],
-['Tricep Dip','Tay sau','bw',0,'dip|dips|tricep dips|dip tay sau'],
-['Tricep Extension (Machine)','Tay sau','m',1,'machine tricep extension|dip machine|tay sau may'],
-['Tricep Kickback','Tay sau','db',1,'kickback tricep|da tay sau'],
-['Wrist Curl','Cẳng tay','db',1,'cuon co tay'],
-['Reverse Curl','Cẳng tay','bb',1,'cuon tay up'],
-['Back Squat','Đùi trước','bb',0,'squat|barbell squat|gang dui|ganh dui'],
-['Front Squat','Đùi trước','bb',0,'gang dui truoc'],
-['Hack Squat','Đùi trước','m',0,'hack|hack squat machine'],
-['Smith Machine Squat','Đùi trước','sm',0,'smith squat'],
-['Pendulum Squat','Đùi trước','m',0,'pendulum'],
-['Leg Press','Đùi trước','m',0,'dap dui|dap chan'],
-['Goblet Squat','Đùi trước','db',0,'goblet'],
-['Bulgarian Split Squat','Đùi trước','db',0,'bulgarian|split squat'],
-['Lunge','Đùi trước','db',0,'lunges|walking lunge'],
-['Leg Extension','Đùi trước','m',1,'leg ext|leg extensions|da dui'],
-['Single-Leg Extension','Đùi trước','m',1,'single leg extension|da dui mot chan'],
-['Sissy Squat','Đùi trước','bw',1,'sissy'],
-['Romanian Deadlift','Đùi sau & mông','bb',0,'rdl|romanian'],
-['Stiff-Leg Deadlift','Đùi sau & mông','bb',0,'stiff leg deadlift|sldl'],
-['Lying Leg Curl','Đùi sau & mông','m',1,'leg curl|leg curls|lying leg curl|moc dui nam'],
-['Seated Leg Curl','Đùi sau & mông','m',1,'moc dui ngoi'],
-['Single-Leg Curl','Đùi sau & mông','m',1,'single leg curl|single leg cuul|standing leg curl|moc dui mot chan'],
-['Hip Thrust','Đùi sau & mông','bb',0,'day hong'],
-['Glute Bridge','Đùi sau & mông','bb',0,'cau mong'],
-['Glute Kickback','Đùi sau & mông','m',1,'kickback|cable kickback|glute kick back|da mong'],
-['Hip Abduction (Abductor)','Đùi sau & mông','m',1,'abductor|hip abduction|dang hang|mo hang'],
-['Hip Adduction (Adductor)','Đùi sau & mông','m',1,'adductor|hip adduction|ep hang|kep dui'],
-['Good Morning','Đùi sau & mông','bb',0,'goodmorning'],
-['Cable Pull-Through','Đùi sau & mông','c',0,'pull through'],
-['Standing Calf Raise','Bắp chân','m',1,'calf raise|calves raise|calves|calf|bap chan|nhon got'],
-['Seated Calf Raise','Bắp chân','m',1,'seated calf|bap chan ngoi'],
-['Calf Press (Leg Press)','Bắp chân','m',1,'calf press|leg press calf'],
-['Crunch','Bụng','bw',1,'gap bung'],
-['Cable Crunch','Bụng','c',1,'gap bung cap'],
-['Ab Crunch (Machine)','Bụng','m',1,'machine crunch|ab machine|gap bung may'],
-['Hanging Leg Raise','Bụng','bw',1,'treo xa nang chan'],
-['Lying Leg Raise','Bụng','bw',1,'leg raise|nang chan nam'],
-['Plank','Bụng','bw',1,'plank'],
-['Russian Twist','Bụng','bw',1,'xoay bung'],
-['Ab Wheel Rollout','Bụng','bw',1,'ab wheel|banh xe bung'],
-['Farmer\'s Walk','Toàn thân','db',0,'farmer walk|farmers walk|farmers carry'],
-['Kettlebell Swing','Toàn thân','kb',0,'kb swing|swing'],
-['Power Clean','Toàn thân','bb',0,'clean']
+['Bench Press (Barbell)','Chest','bb',0,'bench|bench press|flat bench|day nguc ta don|day nguc thanh'],
+['Incline Bench Press (Barbell)','Chest','bb',0,'incline bench|incline bench press|day nguc tren ta don'],
+['Decline Bench Press (Barbell)','Chest','bb',0,'decline bench|day nguc duoi ta don'],
+['Dumbbell Bench Press','Chest','db',0,'db bench|dumbbell press|day nguc ta tay'],
+['Incline Dumbbell Press','Chest','db',0,'incline db press|incline dumbbell bench|day nguc tren ta tay'],
+['Chest Press (Machine)','Chest','m',0,'chest press|machine chest press|flat machine chest press|flat chest press|day nguc may'],
+['Incline Chest Press (Machine)','Chest','m',0,'incline chest press|machine incline press|incline machine press|day nguc tren may'],
+['Decline Chest Press (Machine)','Chest','m',0,'lower chest press|decline chest press|decline press|day nguc duoi may'],
+['Smith Machine Bench Press','Chest','sm',0,'smith bench'],
+['Smith Machine Incline Press','Chest','sm',0,'smith incline|smith incline press'],
+['Pec Deck (Machine Fly)','Chest','m',1,'pec deck|machine fly|butterfly|chest fly machine|ep nguc may'],
+['Cable Fly','Chest','c',1,'cable crossover|crossover|cable chest fly|ep nguc cap'],
+['Dumbbell Fly','Chest','db',1,'db fly|bay nguc ta tay'],
+['Chest Dip','Chest','bw',0,'dip nguc|chest dips'],
+['Push-up','Chest','bw',0,'pushup|push up|hit dat'],
+['Lat Pulldown','Back','m',0,'pulldown|pull down|lat pull down|last pull down|lastpulldown|latpulldown|machine pulldown|wide pulldown|keo xo|keo xa'],
+['Close-Grip Pulldown','Back','m',0,'close grip pulldown|v bar pulldown|keo xo tay hep'],
+['Pull-up','Back','bw',0,'pullup|pull up|hit xa|xa don'],
+['Chin-up','Back','bw',0,'chinup|chin up|hit xa tay ngua'],
+['Assisted Pull-up (Machine)','Back','m',0,'assisted pullup|assisted pull up|hit xa may'],
+['Barbell Row','Back','bb',0,'bent over row|bb row|keo ta don cui nguoi'],
+['Dumbbell Row','Back','db',0,'one arm row|db row|single arm row|keo ta tay mot ben'],
+['T-Bar Row','Back','p',0,'tbar|t bar|tbar row|keo t bar'],
+['Seated Cable Row','Back','c',0,'cable row|seated row|keo cap ngoi'],
+['Low Row (Machine)','Back','m',0,'low row|machine low row|keo thap may'],
+['High Row (Machine)','Back','m',0,'high row|machine high row|machine highrow|machine highrow sa|keo cao may'],
+['Chest-Supported Row (Machine)','Back','m',0,'chest supported row|seal row|row machine'],
+['Straight-Arm Pulldown','Back','c',1,'straight arm pulldown|cable pullover'],
+['Pullover (Machine)','Back','m',1,'machine pullover|pullover'],
+['Deadlift','Back','bb',0,'conventional deadlift|keo dat'],
+['Rack Pull','Back','bb',0,'rack pulls'],
+['Back Extension','Back','bw',1,'hyperextension|hyper extension|ngua lung'],
+['Overhead Press (Barbell)','Shoulders','bb',0,'ohp|overhead press|military press|day vai ta don'],
+['Dumbbell Shoulder Press','Shoulders','db',0,'db shoulder press|day vai ta tay'],
+['Shoulder Press (Machine)','Shoulders','m',0,'shoulder press|machine shoulder press|day vai may'],
+['Smith Machine Shoulder Press','Shoulders','sm',0,'smith shoulder press'],
+['Arnold Press','Shoulders','db',0,'arnold'],
+['Lateral Raise (Dumbbell)','Shoulders','db',1,'lateral raise|side raise|dumbbell lateral raise|bay vai|bay vai ngang'],
+['Cable Lateral Raise','Shoulders','c',1,'cable lateral|bay vai cap'],
+['Lateral Raise (Machine)','Shoulders','m',1,'machine lateral raise|machine lateral|bay vai may'],
+['Rear Delt Fly (Machine)','Shoulders','m',1,'reverse pec deck|rear delt machine|machine rear delt|vai sau may'],
+['Rear Delt Fly (Dumbbell)','Shoulders','db',1,'rear delt fly|bent over lateral raise|vai sau ta tay'],
+['Face Pull','Shoulders','c',1,'facepull|keo mat'],
+['Front Raise','Shoulders','db',1,'nang vai truoc|vai truoc'],
+['Upright Row','Shoulders','bb',0,'keo dung'],
+['Shrug','Shoulders','db',1,'shrugs|nhun vai|cau vai'],
+['Barbell Curl','Biceps','bb',1,'bb curl|cuon ta don'],
+['EZ-Bar Curl','Biceps','bb',1,'ez curl|ez bar curl|cuon ta chu w'],
+['Dumbbell Curl','Biceps','db',1,'db curl|bicep curl|biceps curl|curl|cuon ta tay|cuon tay'],
+['Hammer Curl','Biceps','db',1,'hammer|cuon bua'],
+['Incline Dumbbell Curl','Biceps','db',1,'incline curl'],
+['Preacher Curl','Biceps','m',1,'preacher|scott curl|cuon ghe cong'],
+['Cable Curl','Biceps','c',1,'cuon cap'],
+['Bicep Curl (Machine)','Biceps','m',1,'machine curl|machine bicep curl|cuon tay may'],
+['Concentration Curl','Biceps','db',1,'concentration'],
+['Tricep Pushdown','Triceps','c',1,'pushdown|triceps pushdown|rope pushdown|ep tay sau cap'],
+['Overhead Cable Extension','Triceps','c',1,'overhead tricep extension|cable overhead extension|tay sau qua dau cap'],
+['Overhead Dumbbell Extension','Triceps','db',1,'overhead dumbbell extension|tay sau qua dau ta tay'],
+['Skull Crusher','Triceps','bb',1,'skullcrusher|lying tricep extension|nam ep tay sau'],
+['Close-Grip Bench Press','Triceps','bb',0,'close grip bench|day nguc tay hep'],
+['Tricep Dip','Triceps','bw',0,'dip|dips|tricep dips|dip tay sau'],
+['Tricep Extension (Machine)','Triceps','m',1,'machine tricep extension|dip machine|tay sau may'],
+['Tricep Kickback','Triceps','db',1,'kickback tricep|da tay sau'],
+['Wrist Curl','Forearms','db',1,'cuon co tay'],
+['Reverse Curl','Forearms','bb',1,'cuon tay up'],
+['Back Squat','Quads','bb',0,'squat|barbell squat|gang dui|ganh dui'],
+['Front Squat','Quads','bb',0,'gang dui truoc'],
+['Hack Squat','Quads','m',0,'hack|hack squat machine'],
+['Smith Machine Squat','Quads','sm',0,'smith squat'],
+['Pendulum Squat','Quads','m',0,'pendulum'],
+['Leg Press','Quads','m',0,'dap dui|dap chan'],
+['Goblet Squat','Quads','db',0,'goblet'],
+['Bulgarian Split Squat','Quads','db',0,'bulgarian|split squat'],
+['Lunge','Quads','db',0,'lunges|walking lunge'],
+['Leg Extension','Quads','m',1,'leg ext|leg extensions|da dui'],
+['Single-Leg Extension','Quads','m',1,'single leg extension|da dui mot chan'],
+['Sissy Squat','Quads','bw',1,'sissy'],
+['Romanian Deadlift','Hamstrings & glutes','bb',0,'rdl|romanian'],
+['Stiff-Leg Deadlift','Hamstrings & glutes','bb',0,'stiff leg deadlift|sldl'],
+['Lying Leg Curl','Hamstrings & glutes','m',1,'leg curl|leg curls|lying leg curl|moc dui nam'],
+['Seated Leg Curl','Hamstrings & glutes','m',1,'moc dui ngoi'],
+['Single-Leg Curl','Hamstrings & glutes','m',1,'single leg curl|single leg cuul|standing leg curl|moc dui mot chan'],
+['Hip Thrust','Hamstrings & glutes','bb',0,'day hong'],
+['Glute Bridge','Hamstrings & glutes','bb',0,'cau mong'],
+['Glute Kickback','Hamstrings & glutes','m',1,'kickback|cable kickback|glute kick back|da mong'],
+['Hip Abduction (Abductor)','Hamstrings & glutes','m',1,'abductor|hip abduction|dang hang|mo hang'],
+['Hip Adduction (Adductor)','Hamstrings & glutes','m',1,'adductor|hip adduction|ep hang|kep dui'],
+['Good Morning','Hamstrings & glutes','bb',0,'goodmorning'],
+['Cable Pull-Through','Hamstrings & glutes','c',0,'pull through'],
+['Standing Calf Raise','Calves','m',1,'calf raise|calves raise|calves|calf|bap chan|nhon got'],
+['Seated Calf Raise','Calves','m',1,'seated calf|bap chan ngoi'],
+['Calf Press (Leg Press)','Calves','m',1,'calf press|leg press calf'],
+['Crunch','Abs','bw',1,'gap bung'],
+['Cable Crunch','Abs','c',1,'gap bung cap'],
+['Ab Crunch (Machine)','Abs','m',1,'machine crunch|ab machine|gap bung may'],
+['Hanging Leg Raise','Abs','bw',1,'treo xa nang chan'],
+['Lying Leg Raise','Abs','bw',1,'leg raise|nang chan nam'],
+['Plank','Abs','bw',1,'plank'],
+['Russian Twist','Abs','bw',1,'xoay bung'],
+['Ab Wheel Rollout','Abs','bw',1,'ab wheel|banh xe bung'],
+['Farmer\'s Walk','Full body','db',0,'farmer walk|farmers walk|farmers carry'],
+['Kettlebell Swing','Full body','kb',0,'kb swing|swing'],
+['Power Clean','Full body','bb',0,'clean']
 ].map(([n,g,e,i,a])=>({n,g,e,i,a:a?a.split('|'):[]}));
 const strip=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
 const ck=s=>strip(s).replace(/[^a-z0-9]+/g,'');
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
-const customs=()=>(cfg('custom').list||[]).map(c=>({n:c.n,g:c.g||'Khác',e:c.e||'m',i:c.i??1,a:[],c:1}));
+const customs=()=>(cfg('custom').list||[]).map(c=>({n:c.n,g:c.g||'Other',e:c.e||'m',i:c.i??1,a:[],c:1}));
 function allEx(){return[...LIB,...customs()]}
 const LIBK=new Map();LIB.forEach(it=>{[it.n,...it.a].forEach(s=>{const k=ck(s);if(k&&!LIBK.has(k))LIBK.set(k,it.n)})});
 function itemOf(name){return allEx().find(it=>it.n===name)||null}
-// Tên chuẩn của một bài: đúng tên trong danh sách, hoặc một cách gọi khác của nó
+// Canonical name: an exact library name, or one of its other names
 function canon(name){if(!name)return null;if(itemOf(name))return name;const k=ck(name);if(LIBK.has(k))return LIBK.get(k);const c=customs().find(x=>ck(x.n)===k);return c?c.n:null}
 const keyOf=name=>canon(name)||String(name).trim();
 function groups(){const g=new Map();D.sets.slice().sort((a,b)=>a.ts-b.ts).forEach(r=>{const k=keyOf(r.ex);if(!g.has(k))g.set(k,{key:k,name:k,sets:[]});g.get(k).sets.push(r)});return g}
-// Tìm bài theo chữ gõ vào: khớp đầu tên, khớp từng từ, chứa chuỗi, hoặc gõ sai 1 chữ
+// Search: prefix, every word, substring, or one typo
 function searchEx(q){
   const n=strip(q).replace(/[^a-z0-9]+/g,' ').trim();if(!n)return[];
   const toks=n.split(' '),cq=toks.join(''),use=new Map();D.sets.forEach(r=>{const k=keyOf(r.ex);use.set(k,(use.get(k)||0)+1)});
@@ -548,26 +548,26 @@ function searchEx(q){
   return out.sort((a,b)=>b.sc-a.sc||b.u-a.u||a.it.n.localeCompare(b.it.n)).slice(0,8);
 }
 
-/* ================= PHÂN LOẠI BÀI ================= */
-const COARSE={'Ngực':'Ngực','Lưng':'Lưng','Vai':'Vai','Tay trước':'Tay','Tay sau':'Tay','Cẳng tay':'Tay','Đùi trước':'Chân','Đùi sau & mông':'Chân','Bắp chân':'Chân','Bụng':'Bụng','Toàn thân':'Toàn thân'};
-function muscle(name){const it=itemOf(keyOf(name));return it?COARSE[it.g]||'Khác':'Khác'}
+/* ================= EXERCISE TYPE ================= */
+const COARSE={'Chest':'Chest','Back':'Back','Shoulders':'Shoulders','Biceps':'Arms','Triceps':'Arms','Forearms':'Arms','Quads':'Legs','Hamstrings & glutes':'Legs','Calves':'Legs','Abs':'Abs','Full body':'Full body'};
+function muscle(name){const it=itemOf(keyOf(name));return it?COARSE[it.g]||'Other':'Other'}
 function iso(name){const it=itemOf(keyOf(name));return it?!!it.i:true}
 function rangeOf(key,name){const o=cfg('ranges').map||{};if(o[key])return o[key];const it=itemOf(key);
-  if(it&&it.g==='Bắp chân')return[10,15];if(it&&it.g==='Bụng')return[10,20];if(it&&it.g==='Vai'&&it.i)return[8,15];return iso(name)?[8,12]:[6,10]}
+  if(it&&it.g==='Calves')return[10,15];if(it&&it.g==='Abs')return[10,20];if(it&&it.g==='Shoulders'&&it.i)return[8,15];return iso(name)?[8,12]:[6,10]}
 function incOf(g,side,name){
-  const it=itemOf(keyOf(name)),e=side?'p':(it?it.e:'m'),lower=it&&COARSE[it.g]==='Chân';
+  const it=itemOf(keyOf(name)),e=side?'p':(it?it.e:'m'),lower=it&&COARSE[it.g]==='Legs';
   const def={db:2,bb:lower?5:2.5,sm:2.5,p:2.5,c:2.5,bw:2.5,kb:4,m:(it&&it.i)?2.5:5}[e]||2.5;
-  // học bước nhảy từ chính lịch sử của bài này (mức tạ khác nhau nhỏ nhất)
+  // learn the weight step from this exercise's own history (smallest gap between weights used)
   const ws=[...new Set(g.sets.filter(r=>!!r.side===!!side&&r.kg>0).map(r=>+r.kg))].sort((a,b)=>a-b);
   let m=Infinity;for(let i=1;i<ws.length;i++){const d=r1(ws[i]-ws[i-1]);if(d>=0.5&&d<m)m=d}
   return m<=def*2?m:def;
 }
 const roundTo=(w,inc)=>Math.max(inc,Math.round(w/inc)*inc);
 
-/* ================= GỢI Ý MỨC TẠ ================= */
-// Tăng tạ kép (double progression) + RIR:
-// đạt đỉnh khoảng rep → tăng 1 nấc nhỏ nhất; trong khoảng → giữ tạ, thêm rep;
-// dưới khoảng 2 buổi liền → giảm 1 nấc; nghỉ lâu → giảm để làm quen lại.
+/* ================= WEIGHT SUGGESTION ================= */
+// Double progression + RIR:
+// top of rep range → add the smallest step; inside the range → same weight, more reps;
+// below the range twice → drop 1 step; long break → drop to ease back in.
 function topSet(sets){const w=sets.filter(r=>isWork(r)&&r.st!=='drop');const pool=w.length?w:sets;
   return pool.reduce((a,b)=>(+b.kg>+a.kg||(+b.kg===+a.kg&&+b.reps>+a.reps))?b:a)}
 function sessions(g,before){const by=new Map();g.sets.filter(r=>r.d<before).forEach(r=>{if(!by.has(r.d))by.set(r.d,[]);by.get(r.d).push(r)});
@@ -581,72 +581,72 @@ function suggest(name,date){
   if(!ss.length)return{key,g,lev:'new',name,todaySets};
   const L=ss[0],P=ss[1],t=L.top,side=!!t.side,inc=incOf(g,side,name),[lo,hi]=rangeOf(key,g.name);
   const gap=diffD(date,L.d),w=+t.kg,reps=+t.reps,rir=t.rir??(t.rpe!=null?10-t.rpe:null);
-  const pct=w?inc/w*100:0,uk=side?' kg mỗi bên':' kg';
+  const pct=w?inc/w*100:0,uk=side?' kg per side':' kg';
   let o={key,g,name,ss,L,P,side,inc,lo,hi,gap,todaySets,w,warn:''};
-  // mệt: cùng mức tạ mà rep hoặc RIR tụt rõ so với buổi trước
+  // fatigue: same weight but reps or RIR dropped clearly vs the session before
   if(P&&+P.top.kg===w&&!!P.top.side===side){const pr=P.top.rir??(P.top.rpe!=null?10-P.top.rpe:null);
-    if(reps<=+P.top.reps-2||(rir!=null&&pr!=null&&rir<=pr-2))o.warn='Cùng mức tạ nhưng buổi trước yếu hơn buổi trước nữa → có thể chưa hồi phục (ngủ, ăn, nghỉ). Đừng lên tạ hôm nay.'}
-  if(gap>28){o.lev='down';o.sw=Math.min(roundTo(w*0.85,inc),w-inc);o.rt=`${lo}–${hi}`;o.why=`Đã ${gap} ngày chưa tập bài này → giảm khoảng 15% để làm quen lại, tránh chấn thương. Thấy nhẹ thì buổi sau lên lại.`}
-  else if(gap>14){o.lev='down';o.sw=Math.max(inc,w-inc);o.rt=`${lo}–${hi}`;o.why=`Đã ${gap} ngày chưa tập bài này → bớt 1 nấc cho buổi quay lại.`}
+    if(reps<=+P.top.reps-2||(rir!=null&&pr!=null&&rir<=pr-2))o.warn="Same weight, but your last session was weaker than the one before → you may not be fully recovered (sleep, food, rest). Don't add weight today."}
+  if(gap>28){o.lev='down';o.sw=Math.min(roundTo(w*0.85,inc),w-inc);o.rt=`${lo}–${hi}`;o.why=`${gap} days since you last did this exercise → drop about 15% to ease back in and avoid injury. If it feels light, go back up next session.`}
+  else if(gap>14){o.lev='down';o.sw=Math.max(inc,w-inc);o.rt=`${lo}–${hi}`;o.why=`${gap} days since you last did this exercise → take off 1 step for your first session back.`}
   else if(reps>=hi){
-    if(o.warn){o.lev='hold';o.sw=w;o.rt=`${Math.max(lo,reps-1)}–${hi}`;o.why='Đã chạm đỉnh khoảng rep nhưng đang có dấu hiệu mệt → giữ mức tạ, làm chuẩn kỹ thuật.'}
-    else if(pct>10&&reps<hi+2){o.lev='hold';o.sw=w;o.rt=`${reps+1}–${hi+2}`;o.why=`Nấc tạ kế tiếp nặng hơn khoảng ${Math.round(pct)}% (nhảy lớn) → thêm 1–2 rep ở mức này trước rồi mới lên.`}
-    else{o.lev='up';o.sw=w+inc;o.rt=`${lo}–${Math.min(hi,lo+2)}`;o.why=`Lần trước được ${fmt(reps)} rep, chạm đỉnh khoảng ${lo}–${hi} → tăng 1 nấc nhỏ nhất (+${fmt(inc)}${uk}). Rep sẽ tụt về ${lo}–${lo+2}, bình thường.`;
-      if(rir===0)o.why+=' Lần trước tập tới thất bại (RIR 0) → set đầu ở mức mới nên chừa 1 rep.'}
+    if(o.warn){o.lev='hold';o.sw=w;o.rt=`${Math.max(lo,reps-1)}–${hi}`;o.why='You hit the top of the rep range, but there are signs of fatigue → keep the weight and focus on clean technique.'}
+    else if(pct>10&&reps<hi+2){o.lev='hold';o.sw=w;o.rt=`${reps+1}–${hi+2}`;o.why=`The next weight step is about ${Math.round(pct)}% heavier (a big jump) → add 1–2 reps at this weight first, then move up.`}
+    else{o.lev='up';o.sw=w+inc;o.rt=`${lo}–${Math.min(hi,lo+2)}`;o.why=`Last time: ${fmt(reps)} reps, the top of your ${lo}–${hi} range → add the smallest step (+${fmt(inc)}${uk}). Reps will drop back to ${lo}–${lo+2}; that's normal.`;
+      if(rir===0)o.why+=' Last time you went to failure (RIR 0) → leave 1 rep in the tank on your first set at the new weight.'}
   }else if(reps>=lo){
-    if(rir!=null&&rir>=3&&!o.warn&&pct<=10){o.lev='up';o.sw=w+inc;o.rt=`${lo}–${hi}`;o.why=`Lần trước ${fmt(reps)} rep mà còn dư ${fmt(rir)} rep (RIR ${fmt(rir)}) → mức tạ đang nhẹ, tăng 1 nấc.`}
-    else{o.lev='hold';o.sw=w;const tr=Math.min(hi,Math.floor(reps)+1);o.rt=tr>=hi?`${hi}`:`${tr}+`;o.why=`Lần trước ${fmt(reps)} rep (trong khoảng ${lo}–${hi}) → giữ mức tạ, cố thêm 1 rep. Chạm ${hi} rep thì buổi sau lên tạ.`}
+    if(rir!=null&&rir>=3&&!o.warn&&pct<=10){o.lev='up';o.sw=w+inc;o.rt=`${lo}–${hi}`;o.why=`Last time: ${fmt(reps)} reps with ${fmt(rir)} still in the tank (RIR ${fmt(rir)}) → the weight is too light, add 1 step.`}
+    else{o.lev='hold';o.sw=w;const tr=Math.min(hi,Math.floor(reps)+1);o.rt=tr>=hi?`${hi}`:`${tr}+`;o.why=`Last time: ${fmt(reps)} reps (inside ${lo}–${hi}) → keep the weight and aim for 1 more rep. Once you hit ${hi} reps, go up next session.`}
   }else{
     const prevLow=P&&+P.top.kg===w&&+P.top.reps<lo;
-    if(prevLow||o.warn){o.lev='down';o.sw=Math.max(inc,w-inc);o.rt=`${lo}–${hi}`;o.why=`${prevLow?'2 buổi liền':'Lần trước'} chưa đạt ${lo} rep ở mức này → giảm 1 nấc để làm đủ rep, giữ kỹ thuật.`}
-    else{o.lev='hold';o.sw=w;o.rt=`${lo}+`;o.why=`Lần trước ${fmt(reps)} rep (dưới ${lo}) → giữ mức tạ, cố đạt ${lo} rep. Nếu vẫn không được thì buổi sau giảm 1 nấc.`}
+    if(prevLow||o.warn){o.lev='down';o.sw=Math.max(inc,w-inc);o.rt=`${lo}–${hi}`;o.why=`${prevLow?'Two sessions in a row':'Last time'} you didn't reach ${lo} reps at this weight → drop 1 step so you can hit full reps with good form.`}
+    else{o.lev='hold';o.sw=w;o.rt=`${lo}+`;o.why=`Last time: ${fmt(reps)} reps (below ${lo}) → keep the weight and aim for ${lo} reps. If you still can't, drop 1 step next session.`}
   }
   o.sw=r1(o.sw);return o;
 }
 function nextSetTip(o){
   if(!o||!o.todaySets||!o.todaySets.length)return '';
   const s=o.todaySets[o.todaySets.length-1],[lo,hi]=o.lo?[o.lo,o.hi]:rangeOf(o.key,o.name),inc=o.inc||incOf(o.g,!!s.side,o.name);
-  if(+s.reps>=hi+2)return `Set vừa rồi ${setTxt(s)}, vượt xa ${hi} rep → set sau có thể +${fmt(inc)} kg.`;
-  if(+s.reps<lo-1)return `Set vừa rồi ${setTxt(s)}, rơi dưới ${lo} rep → set sau giữ hoặc giảm 1 nấc.`;
-  return `Set vừa rồi ${setTxt(s)} → set sau giữ mức tạ.`;
+  if(+s.reps>=hi+2)return `Last set ${setTxt(s)}, well above ${hi} reps → next set can go +${fmt(inc)} kg.`;
+  if(+s.reps<lo-1)return `Last set ${setTxt(s)}, below ${lo} reps → keep or drop 1 step for the next set.`;
+  return `Last set ${setTxt(s)} → keep the weight for the next set.`;
 }
 function sugHTML(){
   const name=canon($('ex').value.trim());if(!name)return'';
   const o=suggest(name,sel);if(!o)return'';
   const mt='';
   if(o.lev==='new'){const[lo,hi]=rangeOf(o.key,name);
-    return `${mt}<div class="sug"><span class="lab">Bài mới</span><p>Chưa có lịch sử bài này. Chọn mức tạ làm được khoảng <b>${lo}–${hi} rep</b> và dừng khi còn 1–2 rep (RIR 1–2). Lần sau app sẽ gợi ý dựa trên set này.</p>${o.todaySets&&o.todaySets.length?`<p>${esc(nextSetTip({...o,lo,hi,inc:incOf(o.g,!!o.todaySets[0].side,name)}))}</p>`:''}</div>`}
+    return `${mt}<div class="sug"><span class="lab">New exercise</span><p>No history for this one yet. Pick a weight you can do for about <b>${lo}–${hi} reps</b> and stop with 1–2 reps left (RIR 1–2). Next time the app will suggest a weight based on this set.</p>${o.todaySets&&o.todaySets.length?`<p>${esc(nextSetTip({...o,lo,hi,inc:incOf(o.g,!!o.todaySets[0].side,name)}))}</p>`:''}</div>`}
   const cls=o.lev==='up'?'up':o.lev==='down'?'down':'';
   const past=o.ss.slice(0,3).map(s=>`<div><span>${esc(niceL(s.d))}</span><span>${s.sets.map(r=>setTxt(r)+(r.rir!=null?` @${fmt(r.rir)}`:'')+(r.st==='drop'?' (drop)':'')).join(', ')}</span></div>`).join('');
-  const lab={up:'Gợi ý hôm nay: lên tạ',hold:'Gợi ý hôm nay: giữ tạ, thêm rep',down:'Gợi ý hôm nay: giảm nhẹ'}[o.lev];
+  const lab={up:'Suggested today: add weight',hold:'Suggested today: same weight, more reps',down:'Suggested today: back off a little'}[o.lev];
   const tip=nextSetTip(o);
   return `${mt}<div class="sug ${cls}${o.warn?' warn':''}">
     <span class="lab">${lab}</span>
-    <div class="hl">${fw(o.sw,o.side)} <small>kg</small> × ${esc(o.rt)} <small>rep</small></div>
+    <div class="hl">${fw(o.sw,o.side)} <small>kg</small> × ${esc(o.rt)} <small>reps</small></div>
     <p>${esc(o.why)}</p>${o.warn?`<p class="w">${esc(o.warn)}</p>`:''}${tip?`<p><b>${esc(tip)}</b></p>`:''}
     <div class="past">${past}</div>
-    <div class="sbt"><button type="button" id="usesug">Điền gợi ý</button><button type="button" class="lt" id="rr">Khoảng rep ${o.lo}–${o.hi} · đổi</button></div>
+    <div class="sbt"><button type="button" id="usesug">Use suggestion</button><button type="button" class="lt" id="rr">Rep range ${o.lo}–${o.hi} · change</button></div>
   </div>`;
 }
 
-function recentEx(){const g=groups();return[...g.values()].sort((a,b)=>b.sets[b.sets.length-1].ts-a.sets[a.sets.length-1].ts).slice(0,6).map(o=>itemOf(o.key)||{n:o.key,g:'Khác'})}
+function recentEx(){const g=groups();return[...g.values()].sort((a,b)=>b.sets[b.sets.length-1].ts-a.sets[a.sets.length-1].ts).slice(0,6).map(o=>itemOf(o.key)||{n:o.key,g:'Other'})}
 function exList(){
   const q=$('ex').value.trim(),c=canon(q);
   if(c&&c===q){$('exr').hidden=true;return}
   let h='';
-  if(!q){const r=recentEx();h=r.length?`<div class="hd">Tập gần đây</div>${r.map(it=>`<button type="button" data-pick="${esc(it.n)}"><span>${esc(it.n)}</span><small>${esc(it.g)}</small></button>`).join('')}`:'';h+=`<div class="hd">Gõ để tìm trong ${allEx().length} bài</div>`}
+  if(!q){const r=recentEx();h=r.length?`<div class="hd">Recent</div>${r.map(it=>`<button type="button" data-pick="${esc(it.n)}"><span>${esc(it.n)}</span><small>${esc(it.g)}</small></button>`).join('')}`:'';h+=`<div class="hd">Type to search ${allEx().length} exercises</div>`}
   else{const res=searchEx(q);h=res.map(({it,u})=>`<button type="button" data-pick="${esc(it.n)}"><span>${esc(it.n)}</span><small>${esc(it.g)}${u?` · ${u} set`:''}</small></button>`).join('');
-    if(!res.length)h=`<div class="hd">Không có bài nào khớp "${esc(q)}"</div>`;
-    if(!res.length||res[0].sc<4)h+=`<button type="button" class="add" data-addex="${esc(q)}"><span>+ Không có? Thêm "${esc(q)}" thành bài riêng</span></button>`}
+    if(!res.length)h=`<div class="hd">No exercise matches "${esc(q)}"</div>`;
+    if(!res.length||res[0].sc<4)h+=`<button type="button" class="add" data-addex="${esc(q)}"><span>+ Not listed? Add "${esc(q)}" as your own exercise</span></button>`}
   $('exr').innerHTML=h;$('exr').hidden=!h;
 }
-function exOk(){const c=canon($('ex').value.trim()),it=c&&itemOf(c);$('exok').hidden=!it;if(it)$('exok').textContent=`✓ ${it.g}${it.c?' · bài riêng của bạn':''}`}
+function exOk(){const c=canon($('ex').value.trim()),it=c&&itemOf(c);$('exok').hidden=!it;if(it)$('exok').textContent=`✓ ${it.g}${it.c?' · your own exercise':''}`}
 function pickEx(n){$('ex').value=n;$('exr').hidden=true;$('sug').innerHTML=sugHTML();exOk();const o=suggest(n,sel);if(o&&o.L&&!$('kg').value)$('side').checked=!!o.side;saveForm()}
 
-/* ================= LƯU TRÊN MÁY ================= */
+/* ================= LOCAL STORAGE ================= */
 function load(){for(const n in K){try{const v=JSON.parse(localStorage.getItem(K[n])||'[]');D[n]=Array.isArray(v)?v:[]}catch{D[n]=[]}}migrate()}
-function save(n){try{localStorage.setItem(K[n],JSON.stringify(D[n]))}catch{toast("Máy không cho lưu, bộ nhớ có thể đã đầy")}}
-// Dữ liệu cũ ghi "50+50" trong ghi chú và cộng thành 100 → đổi về 50 mỗi bên; "drop"/"rest-pause" trong ghi chú → loại set.
+function save(n){try{localStorage.setItem(K[n],JSON.stringify(D[n]))}catch{toast("Couldn't save, storage may be full")}}
+// Old data: "50+50" in the note with kg summed to 100 → 50 per side; "drop"/"rest-pause" in the note → set type.
 function migrate(){let ch=false;D.sets.forEach(r=>{if(r.mig)return;r.mig=1;ch=true;let n=String(r.note||'');
   const m=n.match(/^\s*(\d+(?:[.,]\d+)?)\s*\+\s*(\d+(?:[.,]\d+)?)\s*(,\s*)?/);
   if(m&&m[1]===m[2]&&Math.abs(+r.kg-2*parseFloat(m[1].replace(',','.')))<0.01){r.side=true;r.kg=parseFloat(m[1].replace(',','.'));n=n.slice(m[0].length)}
@@ -655,101 +655,108 @@ function migrate(){let ch=false;D.sets.forEach(r=>{if(r.mig)return;r.mig=1;ch=tr
   r.note=n.replace(/^[,\s]+|[,\s]+$/g,'')});
   const cu=cfg('custom'),list=(cu.list||[]).slice();let cc=false;
   D.sets.forEach(r=>{if((r.mig||0)>=2)return;r.mig=2;ch=true;const c=canon(r.ex);
-    if(c){if(c!==r.ex){r.ex0=r.ex;r.ex=c}}else{const nm=String(r.ex).trim();if(!list.some(x=>ck(x.n)===ck(nm))){list.push({n:nm,g:'Khác'});cc=true}}});
+    if(c){if(c!==r.ex){r.ex0=r.ex;r.ex=c}}else{const nm=String(r.ex).trim();if(!list.some(x=>ck(x.n)===ck(nm))){list.push({n:nm,g:'Other'});cc=true}}});
   if(cc){const i=D.cfg.findIndex(x=>x.id==='custom'),d={id:'custom',list};i<0?D.cfg.push(d):D.cfg[i]=d;save('cfg')}
+  // Old Vietnamese labels saved in data → English (safe to run every time)
+  const SL={"Sáng":"Breakfast","Trưa":"Lunch","Phụ":"Snack","Tối":"Dinner"},UN={"quả":"pc","chén":"bowl","lát":"slice","ổ":"pc","tô":"bowl","phần":"serving","đĩa":"plate","gói":"pack","hũ":"cup","muỗng":"scoop","muỗng canh":"tbsp","ly":"glass","lon":"can"},CT={"Đi bộ":"Walking","Đi bộ dốc":"Incline walk","Chạy bộ":"Running","Đạp xe":"Cycling","Leo cầu thang":"Stair climber","Bơi":"Swimming","Khác":"Other"},RS={"Nghỉ theo lịch":"Scheduled rest","Bận":"Busy","Mệt / đau":"Tired / sore","Ốm":"Sick"},GR={"Ngực":"Chest","Lưng":"Back","Vai":"Shoulders","Tay trước":"Biceps","Tay sau":"Triceps","Cẳng tay":"Forearms","Đùi trước":"Quads","Đùi sau & mông":"Hamstrings & glutes","Bắp chân":"Calves","Bụng":"Abs","Toàn thân":"Full body","Khác":"Other"},FM={"Ức gà (chín)":"Chicken breast (cooked)","Đùi gà bỏ da (chín)":"Chicken thigh, skinless (cooked)","Thịt bò nạc (chín)":"Lean beef (cooked)","Thịt heo nạc (chín)":"Lean pork (cooked)","Cá hồi (chín)":"Salmon (cooked)","Cá basa (chín)":"Basa fish (cooked)","Tôm (chín)":"Shrimp (cooked)","Đậu phụ":"Tofu","Trứng gà":"Egg","Lòng trắng trứng":"Egg white","Cơm trắng":"White rice","Cơm trắng (chén)":"White rice (bowl)","Khoai lang luộc":"Boiled sweet potato","Yến mạch":"Oats","Bánh mì sandwich":"Sandwich bread","Bánh mì thịt":"Banh mi (pork)","Phở bò":"Pho (beef)","Bún bò Huế":"Bun bo Hue","Bún chả":"Bun cha","Cơm tấm sườn":"Com tam (broken rice, pork chop)","Cơm gà":"Com ga (chicken rice)","Hủ tiếu":"Hu tieu","Bánh cuốn":"Banh cuon","Xôi":"Xoi (sticky rice)","Mì gói":"Instant noodles","Rau luộc":"Boiled vegetables","Bông cải xanh":"Broccoli","Chuối":"Banana","Táo":"Apple","Sữa tươi không đường":"Unsweetened milk","Sữa chua":"Yogurt","Bơ đậu phộng":"Peanut butter","Hạnh nhân":"Almonds","Dầu ăn":"Cooking oil","Cà phê sữa đá":"Iced milk coffee","Trà sữa trân châu":"Bubble milk tea","Nước ngọt có ga":"Soda","Bia":"Beer"};
+  let cm=false;D.meals.forEach(x=>{if(SL[x.m]){x.m=SL[x.m];cm=true}if(FM[x.name]){x.name=FM[x.name];cm=true}if(UN[x.unit]){x.unit=UN[x.unit];cm=true}});if(cm)save('meals');
+  let cf=false;D.foods.forEach(x=>{if(UN[x.unit]){x.unit=UN[x.unit];cf=true}});if(cf)save('foods');
+  let cd=false;D.days.forEach(x=>{if(RS[x.reason]){x.reason=RS[x.reason];cd=true}(x.cardio||[]).forEach(c=>{if(CT[c.t]){c.t=CT[c.t];cd=true}})});if(cd)save('days');
+  D.sets.forEach(r=>{if(r.day==='Khác'){r.day='Other';ch=true}});
+  const cu2=cfg('custom');if((cu2.list||[]).some(x=>GR[x.g])){cu2.list.forEach(x=>{if(GR[x.g])x.g=GR[x.g]});save('cfg')}
   if(ch)save('sets')}
 function put(n,r){const i=D[n].findIndex(x=>x.id===r.id);i<0?D[n].push(r):D[n][i]=r;save(n);render()}
 function del(n,id){D[n]=D[n].filter(x=>x.id!==id);save(n);render()}
 function putDay(patch){const d={...dayDoc(sel),...patch,id:sel};put('days',d)}
 function saveForm(){try{const f={};F.forEach(i=>{const e=$(i);f[i]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KF,JSON.stringify({f}))}catch{}}
 
-/* ================= KỶ LỤC (không nhân số) ================= */
-// Kỷ lục = lần đầu nâng mức tạ cao hơn mọi lần trước, hoặc nhiều rep hơn ở cùng mức tạ (cùng kiểu ghi mỗi bên).
+/* ================= PRs (no multiplied numbers) ================= */
+// PR = heavier than ever before, or more reps at the same weight (same per-side style).
 function calcPR(){PRS=new Set();groups().forEach(g=>{const best={};let first=null;
   g.sets.forEach(r=>{if(!isWork(r)||r.st==='drop')return;if(first==null)first=r.d;const sk=r.side?'s':'n';const b=best[sk];
     if(b&&r.d!==first&&(+r.kg>b.kg||(+r.kg===b.kg&&+r.reps>b.reps)))PRS.add(r.id);
     if(!b||+r.kg>b.kg||(+r.kg===b.kg&&+r.reps>b.reps))best[sk]={kg:+r.kg,reps:+r.reps}})})}
 
-/* ================= NGÀY & LỊCH ================= */
+/* ================= DAYS & CALENDAR ================= */
 function dayInfo(d){const s=D.sets.filter(r=>r.d===d),m=D.meals.filter(x=>x.d===d),dd=dayDoc(d);
   return{s,m,dd,t:s.some(isWork),r:!!dd.rest,any:m.length||dd.steps||(dd.cardio||[]).length}}
 const mark=i=>i.t?'t':i.r?'r':i.any?'m':'';
 function stripBar(){
   const t=today(),ds=[];for(let i=0;i<35;i++)ds.push(addD(t,-i));if(!ds.includes(sel))ds.splice(0,0,sel);
-  $('strip').innerHTML=ds.map(d=>{const x=pd(d),i=dayInfo(d);return `<button type="button" class="dd${d===sel?' on':''}${d===t?' td':''}" data-go="${d}" aria-label="${esc(niceL(d))}"><small>${d===t?'Nay':WD[x.getDay()]}</small><b>${x.getDate()}</b><i class="${mark(i)}"></i></button>`}).join('');
-  const x=pd(sel);$('mlabel').textContent=`Tháng ${x.getMonth()+1}/${x.getFullYear()}`;
+  $('strip').innerHTML=ds.map(d=>{const x=pd(d),i=dayInfo(d);return `<button type="button" class="dd${d===sel?' on':''}${d===t?' td':''}" data-go="${d}" aria-label="${esc(niceL(d))}"><small>${d===t?'Today':WD[x.getDay()]}</small><b>${x.getDate()}</b><i class="${mark(i)}"></i></button>`}).join('');
+  const x=pd(sel);$('mlabel').textContent=`${MONL[x.getMonth()]} ${x.getFullYear()}`;
 }
 function weekStart(d){const x=pd(d),k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return ymd(x)}
 function streak(){const tgt=goal().week||3,tr=new Set(D.sets.filter(isWork).map(r=>r.d));let s=0,w=weekStart(today());
   for(let i=0;i<260;i++){let c=0;for(let j=0;j<7;j++)if(tr.has(addD(w,j)))c++;if(c>=tgt)s++;else if(i>0)break;w=addD(w,-7)}return s}
 function calView(){
-  if(!calOpen){$('cal').hidden=true;$('calbtn').textContent='Lịch tháng';return}
-  $('cal').hidden=false;$('calbtn').textContent='Thu gọn';
+  if(!calOpen){$('cal').hidden=true;$('calbtn').textContent='Month view';return}
+  $('cal').hidden=false;$('calbtn').textContent='Hide month';
   const[y,m]=calM,first=new Date(y,m,1),lead=(first.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),t=today();
   let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
   let tr=0,rs=0,kd=0,kc=0;
   for(let d=1;d<=n;d++){const ds=`${y}-${pad(m+1)}-${pad(d)}`,i=dayInfo(ds);if(i.t)tr++;else if(i.r)rs++;if(i.m.length){kd++;kc+=sum(i.m,'kcal')}
     cells+=`<button type="button" data-go="${ds}" class="${mark(i)}${ds===t?' td':''}${ds===sel?' on':''}${ds>t?' fu':''}">${d}</button>`}
-  $('cal').innerHTML=`<div class="ch"><button type="button" id="pm" aria-label="Tháng trước">‹</button><b>Tháng ${m+1}/${y}</b><button type="button" id="nm" aria-label="Tháng sau">›</button></div>
-    <div class="cg">${['T2','T3','T4','T5','T6','T7','CN'].map(w=>`<span class="wd">${w}</span>`).join('')}${cells}</div>
-    <div class="legend"><span>Tập</span><span class="r">Nghỉ</span></div>
-    <div class="csum"><span><b>${tr}</b> buổi tập</span><span><b>${rs}</b> ngày nghỉ đã ghi</span>${kd?`<span>TB <b>${fmt(Math.round(kc/kd))}</b> kcal/ngày (${kd} ngày có ghi ăn)</span>`:''}</div>`;
+  $('cal').innerHTML=`<div class="ch"><button type="button" id="pm" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button type="button" id="nm" aria-label="Next month">›</button></div>
+    <div class="cg">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<span class="wd">${w}</span>`).join('')}${cells}</div>
+    <div class="legend"><span>Workout</span><span class="r">Rest</span></div>
+    <div class="csum"><span><b>${tr}</b> workouts</span><span><b>${rs}</b> rest days logged</span>${kd?`<span>Avg <b>${fmt(Math.round(kc/kd))}</b> kcal/day (${kd} days with food logged)</span>`:''}</div>`;
 }
 function dayView(){
   const i=dayInfo(sel),G=goal();
   $('dname').textContent=niceL(sel)+(sel===today()||sel===addD(today(),-1)?` · ${nice(sel)}`:'');
-  const mus=[...new Set(i.s.filter(isWork).map(r=>muscle(r.ex)))].filter(x=>x!=='Khác');
+  const mus=[...new Set(i.s.filter(isWork).map(r=>muscle(r.ex)))].filter(x=>x!=='Other');
   const dy=i.s.find(r=>r.day)?.day;
-  $('dchip').innerHTML=i.t?`<span class="chip t">Ngày tập${dy?' · Buổi '+esc(dy):''}${mus.length?' · '+esc(mus.join(', ')):''}</span>`:i.r?`<span class="chip r">Ngày nghỉ${i.dd.reason?' · '+esc(i.dd.reason):''}</span>`:sel>today()?'':`<span class="chip n">Chưa ghi tập hay nghỉ</span>`;
+  $('dchip').innerHTML=i.t?`<span class="chip t">Workout day${dy?' · Session '+esc(dy):''}${mus.length?' · '+esc(mus.join(', ')):''}</span>`:i.r?`<span class="chip r">Rest day${i.dd.reason?' · '+esc(i.dd.reason):''}</span>`:sel>today()?'':`<span class="chip n">No workout or rest logged</span>`;
   const k=sum(i.m,'kcal'),p=sum(i.m,'p'),cmin=sum(i.dd.cardio||[],'min');
   const pb=(v,t)=>t?`<div class="pb"><i style="width:${Math.min(100,v/t*100).toFixed(1)}%"></i></div>`:'';
-  $('kpis').innerHTML=`<div class="kpi"><small>Calo</small><b>${fmt(Math.round(k))}${G.kcal?` <small>/ ${fmt(G.kcal)}</small>`:''}</b>${pb(k,G.kcal)}</div>
+  $('kpis').innerHTML=`<div class="kpi"><small>Calories</small><b>${fmt(Math.round(k))}${G.kcal?` <small>/ ${fmt(G.kcal)}</small>`:''}</b>${pb(k,G.kcal)}</div>
     <div class="kpi"><small>Protein</small><b>${fmt(Math.round(p))} <small>g${G.p?' / '+fmt(G.p):''}</small></b>${pb(p,G.p)}</div>
-    <div class="kpi"><small>Bước chân</small><b>${i.dd.steps?fmt(i.dd.steps):'–'}${G.steps?` <small>/ ${fmt(G.steps)}</small>`:''}</b>${pb(i.dd.steps||0,G.steps)}</div>
-    <div class="kpi"><small>Cardio</small><b>${cmin?fmt(cmin):'–'} <small>phút</small></b></div>`;
-  // tập: gom theo bài (khớp tên), giữ thứ tự tập
+    <div class="kpi"><small>Steps</small><b>${i.dd.steps?fmt(i.dd.steps):'–'}${G.steps?` <small>/ ${fmt(G.steps)}</small>`:''}</b>${pb(i.dd.steps||0,G.steps)}</div>
+    <div class="kpi"><small>Cardio</small><b>${cmin?fmt(cmin):'–'} <small>min</small></b></div>`;
+  // workout: grouped by exercise, in the order done
   const g=new Map();i.s.slice().sort((a,b)=>a.ts-b.ts).forEach(r=>{const kk=keyOf(r.ex);if(!g.has(kk))g.set(kk,{name:kk,sets:[]});g.get(kk).sets.push(r)});
-  $('dsets').innerHTML=g.size?[...g.values()].map(o=>`<div class="ex1"><b>${esc(o.name)}</b><div class="chips">${o.sets.map(r=>`<button type="button" data-ed="${esc(r.id)}">${esc(setTxt(r))}${PRS.has(r.id)?'<span class="pr">PR</span>':''}${tag(r)||r.note?`<small>${esc([tag(r),r.note].filter(Boolean).join(' · '))}</small>`:''}</button>`).join('')}</div></div>`).join(''):`<p class="none">${i.r?'Hôm nay nghỉ.':'Chưa ghi set nào.'}</p>`;
-  // ăn
-  $('dmeals').innerHTML=i.m.length?SLOTS.map(s=>{const it=i.m.filter(x=>(x.m||'Sáng')===s).sort((a,b)=>a.ts-b.ts);if(!it.length)return'';
+  $('dsets').innerHTML=g.size?[...g.values()].map(o=>`<div class="ex1"><b>${esc(o.name)}</b><div class="chips">${o.sets.map(r=>`<button type="button" data-ed="${esc(r.id)}">${esc(setTxt(r))}${PRS.has(r.id)?'<span class="pr">PR</span>':''}${tag(r)||r.note?`<small>${esc([tag(r),r.note].filter(Boolean).join(' · '))}</small>`:''}</button>`).join('')}</div></div>`).join(''):`<p class="none">${i.r?'Rest day.':'No sets logged.'}</p>`;
+  // food
+  $('dmeals').innerHTML=i.m.length?SLOTS.map(s=>{const it=i.m.filter(x=>(x.m||'Breakfast')===s).sort((a,b)=>a.ts-b.ts);if(!it.length)return'';
     return `<div class="slot">${s} · ${fmt(Math.round(sum(it,'kcal')))} kcal</div>${it.map(x=>`<div class="mrow"><span>${esc(x.name)}<br><small>${esc(fmt(x.qty)+' '+x.unit)} · P ${fmt(x.p)} · C ${fmt(x.c)} · F ${fmt(x.f)}</small></span><span class="k">${fmt(x.kcal)}</span></div>`).join('')}`}).join('')
-    +`<div class="mrow"><b>Tổng</b><b class="k">${fmt(Math.round(k))} kcal</b></div>`:'<p class="none">Chưa ghi món nào.</p>';
-  // vận động
+    +`<div class="mrow"><b>Total</b><b class="k">${fmt(Math.round(k))} kcal</b></div>`:'<p class="none">No food logged.</p>';
+  // activity
   if(document.activeElement!==$('steps'))$('steps').value=i.dd.steps??'';
   if(document.activeElement!==$('bw'))$('bw').value=i.dd.bw??'';
   if(document.activeElement!==$('dnote'))$('dnote').value=i.dd.note??'';
-  $('clist').innerHTML=(i.dd.cardio||[]).map((c,j)=>`<div class="cl"><span>${esc(c.t)} · <b>${fmt(c.min)} phút</b>${c.note?` <small>${esc(c.note)}</small>`:''}</span><button type="button" data-dc="${j}" aria-label="Xoá cardio">×</button></div>`).join('');
-  const reasons=['Nghỉ theo lịch','Bận','Mệt / đau','Ốm'];
-  $('restbtn').innerHTML=i.r?`<button type="button" class="on" data-rest="">Đang là ngày nghỉ · bỏ đánh dấu</button>`:reasons.map(x=>`<button type="button" data-rest="${esc(x)}">${esc(x)}</button>`).join('');
+  $('clist').innerHTML=(i.dd.cardio||[]).map((c,j)=>`<div class="cl"><span>${esc(c.t)} · <b>${fmt(c.min)} min</b>${c.note?` <small>${esc(c.note)}</small>`:''}</span><button type="button" data-dc="${j}" aria-label="Remove cardio">×</button></div>`).join('');
+  const reasons=['Scheduled rest','Busy','Tired / sore','Sick'];
+  $('restbtn').innerHTML=i.r?`<button type="button" class="on" data-rest="">Marked as rest day · undo</button>`:reasons.map(x=>`<button type="button" data-rest="${esc(x)}">${esc(x)}</button>`).join('');
 }
 
-/* ================= TẬP ================= */
+/* ================= WORKOUT ================= */
 function logView(){
   $('ldate').textContent=niceL(sel);
   const list=D.sets.filter(r=>r.d===sel).sort((a,b)=>a.ts-b.ts),gg=new Map();
   list.forEach(r=>{const kk=keyOf(r.ex);if(!gg.has(kk))gg.set(kk,{name:kk,sets:[]});gg.get(kk).sets.push(r)});
-  $('lsum').textContent=list.length?`${list.filter(isWork).length} set · ${gg.size} bài`:'';
-  $('today').innerHTML=list.length?[...gg.values()].map(o=>`<div class="grp"><div class="gh"><b>${esc(o.name)}</b><span>${o.sets.filter(isWork).length} set</span></div><ol>${o.sets.map((r,i)=>`<li class="${r.id===editing?'on':''}"><button type="button" class="set" data-ed="${esc(r.id)}" aria-label="Sửa set ${i+1}"><span class="n">${i+1}</span><span class="w">${esc(setTxt(r))}</span><span class="m">${PRS.has(r.id)?'<span class="pr">PR</span> ':''}${esc(tag(r))}${r.note?`<i>${esc(r.note)}</i>`:''}</span></button><button type="button" class="x" data-del="sets:${esc(r.id)}" aria-label="Xoá set">×</button></li>`).join('')}</ol></div>`).join('')
-    :'<p class="empty">Chưa có set nào cho ngày này. Gõ tên bài tập ở trên, app sẽ gợi ý mức tạ.</p>';
+  $('lsum').textContent=list.length?`${list.filter(isWork).length} sets · ${gg.size} exercises`:'';
+  $('today').innerHTML=list.length?[...gg.values()].map(o=>`<div class="grp"><div class="gh"><b>${esc(o.name)}</b><span>${o.sets.filter(isWork).length} sets</span></div><ol>${o.sets.map((r,i)=>`<li class="${r.id===editing?'on':''}"><button type="button" class="set" data-ed="${esc(r.id)}" aria-label="Edit set ${i+1}"><span class="n">${i+1}</span><span class="w">${esc(setTxt(r))}</span><span class="m">${PRS.has(r.id)?'<span class="pr">PR</span> ':''}${esc(tag(r))}${r.note?`<i>${esc(r.note)}</i>`:''}</span></button><button type="button" class="x" data-del="sets:${esc(r.id)}" aria-label="Delete set">×</button></li>`).join('')}</ol></div>`).join('')
+    :'<p class="empty">No sets for this day yet. Pick an exercise above and the app will suggest a weight.</p>';
   $('sug').innerHTML=sugHTML();exOk();
 }
-function stopEdit(){editing=null;$('save').textContent='Lưu set';$('cancel').hidden=true;render()}
+function stopEdit(){editing=null;$('save').textContent='Save set';$('cancel').hidden=true;render()}
 function loadSet(r,edit){
   $('ex').value=r.ex;$('kg').value=r.kg??'';$('reps').value=r.reps??'';$('rir').value=r.rir??'';$('rpe').value=r.rpe??'';$('side').checked=!!r.side;
-  if(edit){editing=r.id;sel=r.d;$('day').value=r.day||'';$('note').value=r.note||'';$('stype').value=r.st||'';$('save').textContent='Cập nhật set';$('cancel').hidden=false;setTab('log');$('f').scrollIntoView({block:'start'})}
+  if(edit){editing=r.id;sel=r.d;$('day').value=r.day||'';$('note').value=r.note||'';$('stype').value=r.st||'';$('save').textContent='Update set';$('cancel').hidden=false;setTab('log');$('f').scrollIntoView({block:'start'})}
   render();saveForm();
 }
 
-/* ================= ĂN ================= */
+/* ================= FOOD ================= */
 function findFood(n){n=String(n).trim();if(!n)return null;const c=D.foods.find(f=>same(f.name,n));if(c)return c;const b=FOODS.find(f=>same(f[0],n));return b?{name:b[0],unit:b[1],base:b[2],kcal:b[3],p:b[4],c:b[5],f:b[6]}:null}
 const calc=(fd,q)=>{const k=q/fd.base;return{kcal:Math.round(fd.kcal*k),p:r1(fd.p*k),c:r1(fd.c*k),f:r1(fd.f*k)}};
 function foodForm(){
   const name=$('fd').value.trim(),fd=findFood(name);
   if(fd&&fd.name!==lastFood){$('fq').value=fd.base;lastFood=fd.name}if(!fd)lastFood='';
-  $('man').hidden=!!fd||!name;$('fu').textContent=fd?fd.unit:'phần';
+  $('man').hidden=!!fd||!name;$('fu').textContent=fd?fd.unit:'serving';
   const q=num($('fq').value);
   if(fd){const v=calc(fd,q??0);$('fhint').innerHTML=`<span>${esc(fmt(fd.base)+' '+fd.unit)} = ${fmt(fd.kcal)} kcal${q!=null?` · <b>${esc(fmt(q)+' '+fd.unit)} ≈ ${fmt(v.kcal)} kcal</b> · P ${fmt(v.p)} · C ${fmt(v.c)} · F ${fmt(v.f)}`:''}</span>`}
-  else $('fhint').innerHTML=name?'<span>Món chưa có trong danh sách. Nhập dinh dưỡng bên dưới, lần sau app tự tính.</span>':'';
+  else $('fhint').innerHTML=name?'<span>Not in the list. Enter nutrition below and it will auto-calculate next time.</span>':'';
 }
 function mealView(){
   const used=[...new Set(D.meals.slice().sort((a,b)=>b.ts-a.ts).map(m=>m.name))];
@@ -761,26 +768,26 @@ function mealView(){
   $('kbar').style.width=G.kcal?Math.min(100,k/G.kcal*100).toFixed(1)+'%':'0';
   $('mac').innerHTML=[['Protein',p,G.p],['Carb',c],['Fat',f]].map(([l,v,t])=>`<div><b>${fmt(Math.round(v))}${t?`<small style="font-size:15px;color:#b9b9b3"> / ${fmt(t)}</small>`:''} g</b>${l}${t?`<div class="mb"><i style="width:${Math.min(100,v/t*100).toFixed(1)}%"></i></div>`:''}</div>`).join('');
   $('msum').textContent=niceL(sel);
-  $('meals').innerHTML=list.length?SLOTS.map(s=>{const it=list.filter(m=>(m.m||'Sáng')===s);if(!it.length)return'';
-    return `<div class="grp"><div class="gh"><b>${s}</b><span>${fmt(Math.round(sum(it,'kcal')))} kcal</span></div><ol>${it.map(m=>`<li><div class="food"><b>${esc(m.name)}</b><span class="k">${fmt(m.kcal)}</span><small>${esc(fmt(m.qty)+' '+m.unit)}</small><small>P ${fmt(m.p)} · C ${fmt(m.c)} · F ${fmt(m.f)}</small></div><button type="button" class="x" data-del="meals:${esc(m.id)}" aria-label="Xoá món">×</button></li>`).join('')}</ol></div>`}).join('')
-    :'<p class="empty">Chưa ghi món nào cho ngày này.</p>';
+  $('meals').innerHTML=list.length?SLOTS.map(s=>{const it=list.filter(m=>(m.m||'Breakfast')===s);if(!it.length)return'';
+    return `<div class="grp"><div class="gh"><b>${s}</b><span>${fmt(Math.round(sum(it,'kcal')))} kcal</span></div><ol>${it.map(m=>`<li><div class="food"><b>${esc(m.name)}</b><span class="k">${fmt(m.kcal)}</span><small>${esc(fmt(m.qty)+' '+m.unit)}</small><small>P ${fmt(m.p)} · C ${fmt(m.c)} · F ${fmt(m.f)}</small></div><button type="button" class="x" data-del="meals:${esc(m.id)}" aria-label="Remove food">×</button></li>`).join('')}</ol></div>`}).join('')
+    :'<p class="empty">No food logged for this day.</p>';
   foodForm();
 }
 
-/* ================= TIẾN ĐỘ ================= */
+/* ================= PROGRESS ================= */
 function progView(){
   const g=groups(),fv=$('fex').value,arr=[...g.values()].sort((a,b)=>a.name.localeCompare(b.name,'vi')),bg=new Map();
-  arr.forEach(o=>{const gr=(itemOf(o.key)||{g:'Khác'}).g;if(!bg.has(gr))bg.set(gr,[]);bg.get(gr).push(o)});
-  $('fex').innerHTML='<option value="">Tất cả bài tập</option>'+[...bg].map(([gr,os])=>`<optgroup label="${esc(gr)}">${os.map(o=>`<option value="${esc(o.key)}">${esc(o.name)}</option>`).join('')}</optgroup>`).join('');
+  arr.forEach(o=>{const gr=(itemOf(o.key)||{g:'Other'}).g;if(!bg.has(gr))bg.set(gr,[]);bg.get(gr).push(o)});
+  $('fex').innerHTML='<option value="">All exercises</option>'+[...bg].map(([gr,os])=>`<optgroup label="${esc(gr)}">${os.map(o=>`<option value="${esc(o.key)}">${esc(o.name)}</option>`).join('')}</optgroup>`).join('');
   $('fex').value=g.has(fv)?fv:'';
   const o=g.get($('fex').value);
   if(o){const ss=sessions(o,'9999').reverse().slice(-12),mx={};ss.forEach(s=>{const k=s.top.side?1:0;mx[k]=Math.max(mx[k]||1,+s.top.kg)});
-    $('prog').innerHTML=`<h2>${esc(o.name)}</h2><p>Set nặng nhất mỗi buổi (tạ × rep của chính set đó). Thanh dài theo mức tạ; kiểu ghi mỗi bên (50+50) và tạ máy được so riêng.</p>${ss.map((s,i)=>`<div class="bar${i===ss.length-1?' last':''}"><span>${pd(s.d).getDate()}/${pd(s.d).getMonth()+1}</span><span class="bt"><i style="width:${(+s.top.kg/mx[s.top.side?1:0]*100).toFixed(1)}%"></i></span><span class="bv">${esc(setTxt(s.top))}${PRS.has(s.top.id)?' <span class="pr">PR</span>':''}</span></div>`).join('')}`}
+    $('prog').innerHTML=`<h2>${esc(o.name)}</h2><p>Heaviest set each session (weight × reps of that set). Bar length follows the weight; per-side (50+50) and stack weights are compared separately.</p>${ss.map((s,i)=>`<div class="bar${i===ss.length-1?' last':''}"><span>${MON[pd(s.d).getMonth()]} ${pd(s.d).getDate()}</span><span class="bt"><i style="width:${(+s.top.kg/mx[s.top.side?1:0]*100).toFixed(1)}%"></i></span><span class="bv">${esc(setTxt(s.top))}${PRS.has(s.top.id)?' <span class="pr">PR</span>':''}</span></div>`).join('')}`}
   else $('prog').innerHTML='';
   const sets=D.sets.filter(r=>!o||keyOf(r.ex)===o.key),ds=[...new Set(sets.map(r=>r.d))].sort().reverse();
   $('hist').innerHTML=ds.length?ds.map(d=>{const s=sets.filter(r=>r.d===d).sort((a,b)=>a.ts-b.ts),gg=new Map();s.forEach(r=>{const kk=keyOf(r.ex);if(!gg.has(kk))gg.set(kk,{name:kk,sets:[]});gg.get(kk).sets.push(r)});
-    return `<div class="day"><h3>${esc(niceL(d))}<span>${s.filter(isWork).length} set</span></h3>${[...gg.values()].map(x=>`<div class="hx"><b>${esc(x.name)}</b><div class="chips">${x.sets.map(r=>`<button type="button" data-ed="${esc(r.id)}">${esc(setTxt(r))}${PRS.has(r.id)?'<span class="pr">PR</span>':''}${tag(r)?`<small>${esc(tag(r))}</small>`:''}</button>`).join('')}</div></div>`).join('')}</div>`}).join('')
-    :'<p class="empty" style="margin-top:14px">Chưa có lịch sử.</p>';
+    return `<div class="day"><h3>${esc(niceL(d))}<span>${s.filter(isWork).length} sets</span></h3>${[...gg.values()].map(x=>`<div class="hx"><b>${esc(x.name)}</b><div class="chips">${x.sets.map(r=>`<button type="button" data-ed="${esc(r.id)}">${esc(setTxt(r))}${PRS.has(r.id)?'<span class="pr">PR</span>':''}${tag(r)?`<small>${esc(tag(r))}</small>`:''}</button>`).join('')}</div></div>`).join('')}</div>`}).join('')
+    :'<p class="empty" style="margin-top:14px">No history yet.</p>';
   const G=goal();for(const[i,k]of[['gk','kcal'],['gp','p'],['gw','week'],['gs','steps']])if(document.activeElement!==$(i))$(i).value=G[k]??'';
 }
 function asText(){
@@ -789,44 +796,44 @@ function asText(){
     return d+'\n'+[...gg].map(([ex,ss])=>'- '+ex+': '+ss.map(r=>setTxt(r)+(r.rir!=null?' RIR'+r.rir:'')+(STYPE[r.st]?' ('+STYPE[r.st]+')':'')).join(', ')).join('\n')}).join('\n\n');
 }
 
-/* ================= SAO LƯU ================= */
+/* ================= BACKUP ================= */
 function lastBk(){try{return +localStorage.getItem(KB)||0}catch{return 0}}
 function remind(){
   const n=D.sets.length+D.meals.length,lb=lastBk(),days=lb?Math.floor((Date.now()-lb)/864e5):null;
-  $('bkinfo').textContent=(lb?`Lần sao lưu gần nhất: ${new Date(lb).toLocaleDateString('vi-VN')}. `:'')+'Dữ liệu chỉ nằm trên máy này, nên thỉnh thoảng xuất file sao lưu và cất vào Tệp hoặc iCloud Drive.';
+  $('bkinfo').textContent=(lb?`Last backup: ${new Date(lb).toLocaleDateString('en-US')}. `:'')+'Your data lives only on this phone. Export a backup now and then and keep it in Files or iCloud Drive.';
   const show=n>=10&&(days==null||days>=7);$('remind').hidden=!show;
-  if(show)$('rmsg').textContent=days==null?`Bạn có ${n} mục nhưng chưa sao lưu lần nào.`:`Đã ${days} ngày chưa sao lưu.`;
+  if(show)$('rmsg').textContent=days==null?`You have ${n} entries and no backup yet.`:`No backup for ${days} days.`;
 }
 async function giveFile(name,text,type){
   const blob=new Blob([text],{type});
   try{const file=new File([blob],name,{type});if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:name});return true}}catch(e){if(e?.name==='AbortError')return false}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return true;
 }
-async function exportJson(){if(await giveFile(`so-tap-backup-${today()}.json`,JSON.stringify({app:'so-tap',v:2,exported:new Date().toISOString(),...D}),'application/json')){try{localStorage.setItem(KB,Date.now())}catch{}remind();toast('Đã xuất file sao lưu')}}
+async function exportJson(){if(await giveFile(`so-tap-backup-${today()}.json`,JSON.stringify({app:'so-tap',v:2,exported:new Date().toISOString(),...D}),'application/json')){try{localStorage.setItem(KB,Date.now())}catch{}remind();toast('Backup exported')}}
 function csvCell(v){v=String(v??'');return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 async function exportCsv(){
-  const rows=[['Ngày','Buổi','Bài tập','Tạ (kg)','Mỗi bên','Rep','RIR','RPE','Loại set','Ghi chú'],...D.sets.slice().sort((a,b)=>a.ts-b.ts).map(r=>[r.d,r.day,r.ex,r.kg,r.side?'có':'',r.reps,r.rir,r.rpe,STYPE[r.st]||'',r.note])];
-  const mrows=[['Ngày','Bữa','Món','Lượng','Đơn vị','kcal','Protein','Carb','Fat'],...D.meals.slice().sort((a,b)=>a.ts-b.ts).map(m=>[m.d,m.m,m.name,m.qty,m.unit,m.kcal,m.p,m.c,m.f])];
-  const drows=[['Ngày','Nghỉ','Lý do','Bước chân','Cân nặng','Cardio','Ghi chú'],...D.days.slice().sort((a,b)=>a.id<b.id?-1:1).map(d=>[d.id,d.rest?'có':'',d.reason,d.steps,d.bw,(d.cardio||[]).map(c=>`${c.t} ${c.min}p`).join('; '),d.note])];
+  const rows=[['Date','Session','Exercise','Weight (kg)','Per side','Reps','RIR','RPE','Set type','Note'],...D.sets.slice().sort((a,b)=>a.ts-b.ts).map(r=>[r.d,r.day,r.ex,r.kg,r.side?'yes':'',r.reps,r.rir,r.rpe,STYPE[r.st]||'',r.note])];
+  const mrows=[['Date','Meal','Food','Amount','Unit','kcal','Protein','Carbs','Fat'],...D.meals.slice().sort((a,b)=>a.ts-b.ts).map(m=>[m.d,m.m,m.name,m.qty,m.unit,m.kcal,m.p,m.c,m.f])];
+  const drows=[['Date','Rest','Reason','Steps','Body weight','Cardio','Note'],...D.days.slice().sort((a,b)=>a.id<b.id?-1:1).map(d=>[d.id,d.rest?'yes':'',d.reason,d.steps,d.bw,(d.cardio||[]).map(c=>`${c.t} ${c.min}min`).join('; '),d.note])];
   const t=x=>x.map(r=>r.map(csvCell).join(',')).join('\n');
-  if(await giveFile(`so-tap-${today()}.csv`,'\ufeff'+t(rows)+'\n\n'+t(mrows)+'\n\n'+t(drows),'text/csv'))toast('Đã xuất CSV');
+  if(await giveFile(`so-tap-${today()}.csv`,'\ufeff'+t(rows)+'\n\n'+t(mrows)+'\n\n'+t(drows),'text/csv'))toast('CSV exported');
 }
 async function importJson(file){
-  let data;try{data=JSON.parse(await file.text())}catch{toast('File không đọc được');return}
-  if(!data||data.app!=='so-tap'||!Array.isArray(data.sets)){toast('Đây không phải file sao lưu của Sổ tập');return}
+  let data;try{data=JSON.parse(await file.text())}catch{toast("Couldn't read the file");return}
+  if(!data||data.app!=='so-tap'||!Array.isArray(data.sets)){toast('Not a Lift Log backup file');return}
   const cnt={};let add=0;const before=JSON.stringify(D);
   for(const n in K){const inc=Array.isArray(data[n])?data[n].filter(x=>x&&typeof x.id==='string'):[];cnt[n]=inc.length;const map=new Map(D[n].map(x=>[x.id,x]));inc.forEach(x=>{if(!map.has(x.id))add++;map.set(x.id,x)});D[n]=[...map.values()]}
-  if(!confirm(`Nhập ${cnt.sets} set, ${cnt.meals} món ăn, ${cnt.days} ngày từ file?\nMục trùng sẽ được cập nhật, dữ liệu khác trên máy giữ nguyên.`)){Object.assign(D,JSON.parse(before));return}
-  migrate();for(const n in K)save(n);render();toast(`Đã nhập, thêm mới ${add} mục`);
+  if(!confirm(`Import ${cnt.sets} sets, ${cnt.meals} foods and ${cnt.days} days from this file?\nMatching entries are updated; everything else on this phone stays.`)){Object.assign(D,JSON.parse(before));return}
+  migrate();for(const n in K)save(n);render();toast(`Imported, ${add} new entries`);
 }
 
-/* ================= VẼ ================= */
+/* ================= RENDER ================= */
 function setTab(t){tab=t;if(t!=='day')calOpen=false;for(const x of['day','log','meal','prog']){$('p-'+x).hidden=t!==x;$('t-'+x).setAttribute('aria-selected',t===x)}$('dates').hidden=t==='prog';scrollTo(0,0);render()}
 function render(){
   calcPR();
   const tr=new Set(D.sets.filter(isWork).map(r=>r.d)),t=today(),ym=t.slice(0,7),mo=[...tr].filter(d=>d.startsWith(ym)).length,st=streak();
   const last=[...tr].filter(d=>d<=t).sort().pop(),rest=last?diffD(t,last):null;
-  $('stat').innerHTML=`<b>${st}</b>tuần đạt mục tiêu · <b>${mo}</b>buổi tháng này${rest?` · <b>${rest}</b>ngày từ buổi gần nhất`:''}`;
+  $('stat').innerHTML=`<b>${st}</b>week streak · <b>${mo}</b>${mo===1?'workout':'workouts'} this month${rest?` · <b>${rest}</b>${rest===1?'day':'days'} since last`:''}`;
   stripBar();calView();
   if(tab==='day')dayView();
   if(tab==='log')logView();
@@ -836,30 +843,30 @@ function render(){
 }
 function go(d){sel=d;if(calOpen){const x=pd(d);calM=[x.getFullYear(),x.getMonth()]}render()}
 
-/* ================= SỰ KIỆN ================= */
+/* ================= EVENTS ================= */
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const ex=canon($('ex').value.trim()),reps=num($('reps').value);
-  if(!ex){toast('Chọn bài trong danh sách gợi ý');$('ex').focus();exList();return}
-  if(reps==null){toast('Nhập số rep');return}
+  if(!ex){toast('Pick an exercise from the list');$('ex').focus();exList();return}
+  if(reps==null){toast('Enter reps');return}
   const old=editing&&D.sets.find(r=>r.id===editing),d=old?old.d:sel;
   const r={id:old?old.id:uid(),d,day:$('day').value,ex,kg:num($('kg').value)??0,side:$('side').checked,reps,rir:num($('rir').value),rpe:num($('rpe').value),st:$('stype').value,note:$('note').value.trim(),ts:old?old.ts:Date.now(),mig:2};
   const n=D.sets.filter(x=>x.d===d&&keyOf(x.ex)===keyOf(ex)&&x.id!==r.id&&isWork(x)).length+1;
   if(dayDoc(d).rest)put('days',{...dayDoc(d),rest:false,reason:''});
   $('note').value='';$('stype').value='';put('sets',r);
-  toast(old?'Đã cập nhật set':(PRS.has(r.id)?`Kỷ lục mới! Set ${n} · ${ex}`:`Đã lưu set ${n} · ${ex}`));
+  toast(old?'Set updated':(PRS.has(r.id)?`New PR! Set ${n} · ${ex}`:`Saved set ${n} · ${ex}`));
   if(old)stopEdit();saveForm();
 });
 $('mf').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('fd').value.trim(),q=num($('fq').value),fd=findFood(name);
-  if(!name||!q){toast('Cần tên món và lượng');return}
+  if(!name||!q){toast('Enter a food and an amount');return}
   const base={id:uid(),d:sel,m:$('fm').value,ts:Date.now()};
-  if(fd){put('meals',{...base,name:fd.name,qty:q,unit:fd.unit,...calc(fd,q)});toast(`Đã thêm ${fd.name}`)}
-  else{const k=num($('mk').value);if(k==null){toast('Nhập calo cho món mới');return}
-    const o={name,qty:q,unit:'phần',kcal:Math.round(k),p:r1(num($('mp').value)??0),c:r1(num($('mc').value)??0),f:r1(num($('mfat').value)??0)};
-    put('meals',{...base,...o});if($('fsave').checked)put('foods',{id:uid(),name,unit:'phần',base:q,kcal:o.kcal,p:o.p,c:o.c,f:o.f});
-    ['mk','mp','mc','mfat'].forEach(i=>$(i).value='');toast(`Đã thêm ${name}`)}
+  if(fd){put('meals',{...base,name:fd.name,qty:q,unit:fd.unit,...calc(fd,q)});toast(`Added ${fd.name}`)}
+  else{const k=num($('mk').value);if(k==null){toast('Enter calories for the new food');return}
+    const o={name,qty:q,unit:'serving',kcal:Math.round(k),p:r1(num($('mp').value)??0),c:r1(num($('mc').value)??0),f:r1(num($('mfat').value)??0)};
+    put('meals',{...base,...o});if($('fsave').checked)put('foods',{id:uid(),name,unit:'serving',base:q,kcal:o.kcal,p:o.p,c:o.c,f:o.f});
+    ['mk','mp','mc','mfat'].forEach(i=>$(i).value='');toast(`Added ${name}`)}
   $('fd').value='';$('fq').value='';lastFood='';foodForm();saveForm();
 });
 document.addEventListener('click',e=>{
@@ -867,8 +874,8 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pick){pickEx(b.dataset.pick);return}
   if(b.dataset.addex!=null){const nm=b.dataset.addex.trim().replace(/\s+/g,' ');if(!nm)return;const c=canon(nm);if(c){pickEx(c);return}
-    const g=prompt(`Nhóm cơ của "${nm}"? (Ngực, Lưng, Vai, Tay trước, Tay sau, Đùi trước, Đùi sau & mông, Bắp chân, Bụng)`,'Khác');if(g===null)return;
-    const cu=cfg('custom');put('cfg',{id:'custom',list:[...(cu.list||[]),{n:nm,g:(g||'Khác').trim()}]});pickEx(nm);toast('Đã thêm bài riêng');return}
+    const g=prompt(`Muscle group for "${nm}"? (Chest, Back, Shoulders, Biceps, Triceps, Forearms, Quads, Hamstrings & glutes, Calves, Abs)`,'Other');if(g===null)return;
+    const cu=cfg('custom');put('cfg',{id:'custom',list:[...(cu.list||[]),{n:nm,g:(g||'Other').trim()}]});pickEx(nm);toast('Added your exercise');return}
   if(b.dataset.tab)setTab(b.dataset.tab);
   else if(b.dataset.go){if(b.closest('#cal')){calOpen=false;go(b.dataset.go);$('p-'+tab).scrollIntoView({block:'start'})}else go(b.dataset.go)}
   else if(b.id==='calbtn'){calOpen=!calOpen;const x=pd(sel);calM=[x.getFullYear(),x.getMonth()];render()}
@@ -878,20 +885,20 @@ document.addEventListener('click',e=>{
     if(f==='kg'){const ex=canon($('ex').value.trim()),g=ex&&groups().get(ex);s=(g?incOf(g,$('side').checked,ex):($('side').checked?2.5:2.5))*Math.sign(s)}
     el.value=Math.min(cap,Math.max(0,+((num(el.value)??0)+ +s).toFixed(2)));el.dispatchEvent(new Event('input',{bubbles:true}))}
   else if(b.dataset.ed){const r=D.sets.find(x=>x.id===b.dataset.ed);if(r)loadSet(r,true)}
-  else if(b.dataset.del){const[n,id]=b.dataset.del.split(':'),r=D[n].find(x=>x.id===id);if(r){lastDel={n,r};if(editing===id)stopEdit();del(n,id);toast(n==='sets'?'Đã xoá set':'Đã xoá món',true)}}
-  else if(b.id==='undo'&&lastDel){put(lastDel.n,lastDel.r);lastDel=null;toast('Đã khôi phục')}
+  else if(b.dataset.del){const[n,id]=b.dataset.del.split(':'),r=D[n].find(x=>x.id===id);if(r){lastDel={n,r};if(editing===id)stopEdit();del(n,id);toast(n==='sets'?'Set deleted':'Food removed',true)}}
+  else if(b.id==='undo'&&lastDel){put(lastDel.n,lastDel.r);lastDel=null;toast('Restored')}
   else if(b.id==='usesug'){const o=suggest(canon($('ex').value.trim()),sel);if(o&&o.sw!=null){$('kg').value=o.sw;$('side').checked=!!o.side;const m=String(o.rt).match(/\d+/);$('reps').value=m?m[0]:'';$('rir').value='';$('rpe').value='';$('reps').focus();saveForm()}}
-  else if(b.id==='rr'){const o=suggest(canon($('ex').value.trim()),sel);if(!o)return;const v=prompt(`Khoảng rep cho ${o.g?.name||o.name} (VD: 6-10)`,`${o.lo}-${o.hi}`);if(!v)return;const m=v.match(/(\d+)\s*[-–]\s*(\d+)/);if(!m||+m[1]>=+m[2]){toast('Nhập dạng 6-10');return}
-    const c=cfg('ranges'),map={...(c.map||{}),[o.key]:[+m[1],+m[2]]};put('cfg',{id:'ranges',map});toast('Đã đổi khoảng rep')}
+  else if(b.id==='rr'){const o=suggest(canon($('ex').value.trim()),sel);if(!o)return;const v=prompt(`Rep range for ${o.g?.name||o.name} (e.g. 6-10)`,`${o.lo}-${o.hi}`);if(!v)return;const m=v.match(/(\d+)\s*[-–]\s*(\d+)/);if(!m||+m[1]>=+m[2]){toast('Use the form 6-10');return}
+    const c=cfg('ranges'),map={...(c.map||{}),[o.key]:[+m[1],+m[2]]};put('cfg',{id:'ranges',map});toast('Rep range updated')}
   else if(b.id==='cancel'){stopEdit();$('note').value=''}
-  else if(b.id==='savestep'){putDay({steps:num($('steps').value),bw:num($('bw').value)});toast('Đã lưu')}
-  else if(b.id==='addc'){const m=num($('cmin').value);if(!m){toast('Nhập số phút');return}const dd=dayDoc(sel);putDay({cardio:[...(dd.cardio||[]),{t:$('ctype').value,min:m,note:$('cnote').value.trim()}]});$('cmin').value='';$('cnote').value='';toast('Đã thêm cardio')}
+  else if(b.id==='savestep'){putDay({steps:num($('steps').value),bw:num($('bw').value)});toast('Saved')}
+  else if(b.id==='addc'){const m=num($('cmin').value);if(!m){toast('Enter minutes');return}const dd=dayDoc(sel);putDay({cardio:[...(dd.cardio||[]),{t:$('ctype').value,min:m,note:$('cnote').value.trim()}]});$('cmin').value='';$('cnote').value='';toast('Cardio added')}
   else if(b.dataset.dc!=null){const dd=dayDoc(sel),c=(dd.cardio||[]).slice();c.splice(+b.dataset.dc,1);putDay({cardio:c})}
-  else if(b.dataset.rest!=null){const r=b.dataset.rest;if(r&&dayInfo(sel).t&&!confirm('Ngày này đã có set tập. Vẫn đánh dấu là ngày nghỉ?'))return;putDay({rest:!!r,reason:r});toast(r?'Đã đánh dấu ngày nghỉ':'Đã bỏ đánh dấu nghỉ')}
-  else if(b.id==='gsave'){put('cfg',{id:'goal',kcal:num($('gk').value),p:num($('gp').value),week:num($('gw').value),steps:num($('gs').value)});toast('Đã lưu mục tiêu')}
+  else if(b.dataset.rest!=null){const r=b.dataset.rest;if(r&&dayInfo(sel).t&&!confirm('This day already has sets. Mark it as a rest day anyway?'))return;putDay({rest:!!r,reason:r});toast(r?'Marked as rest day':'Rest day removed')}
+  else if(b.id==='gsave'){put('cfg',{id:'goal',kcal:num($('gk').value),p:num($('gp').value),week:num($('gw').value),steps:num($('gs').value)});toast('Goals saved')}
   else if(b.id==='exjson'||b.id==='rbk')exportJson();
   else if(b.id==='excsv')exportCsv();
-  else if(b.id==='copy'){const t=asText();if(!t){toast('Chưa có gì để sao chép');return}navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép lịch sử'),()=>toast('Không sao chép được'))}
+  else if(b.id==='copy'){const t=asText();if(!t){toast('Nothing to copy');return}navigator.clipboard.writeText(t).then(()=>toast('History copied'),()=>toast("Couldn't copy"))}
 });
 $('ex').addEventListener('focus',exList);
 $('imfile').addEventListener('change',e=>{const f=e.target.files?.[0];e.target.value='';if(f)importJson(f)});
@@ -908,7 +915,7 @@ document.addEventListener('input',e=>{
 addEventListener('storage',e=>{if(Object.values(K).includes(e.key)){load();render()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sel>today())go(today())});
 
-/* ================= KHỞI ĐỘNG ================= */
+/* ================= START ================= */
 load();
 try{const s=JSON.parse(localStorage.getItem(KF)||'{}');if(s.f)F.forEach(i=>{const el=$(i);if(el&&i in s.f){if(el.type==='checkbox')el.checked=s.f[i];else el.value=s.f[i]}})}catch{}
 $('fm').value=slotNow();lastFood=findFood($('fd').value)?.name||'';
