@@ -31,7 +31,7 @@ h1 span{color:var(--acc)}
 .stat{font-size:14px;color:#b9b9b3}
 .stat b{color:var(--chalk);font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-right:3px}
 .tabs{display:flex;gap:6px;padding:12px 0 0}
-.tabs button{flex:1;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:10px;font-weight:600;padding:0 4px;font-size:15px}
+.tabs button{flex:1;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:10px;font-weight:600;padding:0 2px;font-size:14px}
 .tabs button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 #remind{margin-top:10px;background:var(--accs);border-radius:10px;padding:10px 12px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 #remind button{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:6px 12px;min-height:36px;font-weight:600;font-size:14px;white-space:nowrap}
@@ -194,6 +194,33 @@ h2{font-size:30px}
 .food .k{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;text-align:right}
 .food small{color:var(--mut);font-size:13px}
 
+/* my plan */
+.pp{font-size:14px;color:var(--mut);margin:0}
+.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wk{height:10px;background:var(--bg);border-radius:6px;overflow:hidden}
+.wk i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.dl0{margin:0;font-size:14px;background:var(--wrns);border:1px solid var(--wrn);border-radius:10px;padding:10px 12px}
+.pd summary{cursor:pointer;list-style:none;align-items:flex-start}
+.pd summary::-webkit-details-marker{display:none}
+.pd summary h3{display:flex;gap:8px;align-items:center}
+.nx{font-size:12px;background:var(--acc);color:#fff;border-radius:999px;padding:2px 8px;font-family:Inter,sans-serif}
+.px{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 14px}
+.px .n{width:26px;height:26px;border-radius:50%;background:var(--line);font-size:13px;font-weight:600;display:grid;place-items:center}
+.px.dn .n{background:var(--acc);color:#fff}
+.px.dn .nm b{color:var(--mut)}
+.px .nm b{display:block;font-weight:600}
+.px .nm small,.px .sr small{display:block;font-size:13px;color:var(--mut)}
+.px .sr{text-align:right;font-weight:600;font-size:15px;white-space:nowrap}
+.px .sg{grid-column:2/4;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px}
+.pl{font-weight:700;color:var(--acc2)}.pl.down{color:var(--wrn)}.pl.hold{color:var(--ink)}
+.pm{color:var(--mut)}
+.rules{margin:0;padding-left:18px;font-size:14px;display:grid;gap:6px}
+.cg2{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cg2:last-child{border-bottom:0}
+.pstr{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accs);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px}
+.pstr small{color:var(--mut)}
+.pstr button{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:8px 16px;min-height:40px;font-weight:600}
+
 /* progress */
 .hbar{display:flex;gap:8px;margin-top:14px}
 .hbar select{flex:1}
@@ -232,9 +259,10 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
 <div class="wrap">
   <div class="tabs" role="tablist">
     <button role="tab" id="t-day" data-tab="day" aria-selected="true">Day</button>
-    <button role="tab" id="t-log" data-tab="log" aria-selected="false">Workout</button>
+    <button role="tab" id="t-log" data-tab="log" aria-selected="false">Log</button>
+    <button role="tab" id="t-plan" data-tab="plan" aria-selected="false">Plan</button>
     <button role="tab" id="t-meal" data-tab="meal" aria-selected="false">Food</button>
-    <button role="tab" id="t-prog" data-tab="prog" aria-selected="false">Progress</button>
+    <button role="tab" id="t-prog" data-tab="prog" aria-selected="false">Stats</button>
   </div>
   <div id="remind" hidden><span id="rmsg"></span><button type="button" id="rbk">Back up</button></div>
 
@@ -290,6 +318,7 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
 <!-- WORKOUT -->
 <section class="wrap" id="p-log" hidden>
 <form id="f" autocomplete="off">
+  <div id="pstrip"></div>
   <div class="dl">Logging for <b id="ldate"></b></div>
   <div class="ex"><label for="ex">Exercise</label><input id="ex" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type to search, e.g. pulldown, chest press"><div id="exr" class="exr" hidden></div><div id="exok" class="exok" hidden></div></div>
   <div id="sug"></div>
@@ -343,6 +372,9 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
   <div id="meals"></div>
   <p style="font-size:13px;color:var(--mut);margin:12px 0 0">Built-in foods use average estimates; restaurant dishes can be off by 20–30%.</p>
 </section>
+
+<!-- MY PLAN -->
+<section class="wrap" id="p-plan" hidden><div id="plan"></div></section>
 
 <!-- PROGRESS -->
 <section class="wrap" id="p-prog" hidden>
@@ -447,6 +479,7 @@ const LIB=[
 ['Low Row (Machine)','Back','m',0,'low row|machine low row|keo thap may'],
 ['High Row (Machine)','Back','m',0,'high row|machine high row|machine highrow|machine highrow sa|keo cao may'],
 ['Chest-Supported Row (Machine)','Back','m',0,'chest supported row|seal row|row machine'],
+['Iliac Pull','Back','p',0,'illiac pull|ileac pull|lat row to hip|keo xo hong'],
 ['Straight-Arm Pulldown','Back','c',1,'straight arm pulldown|cable pullover'],
 ['Pullover (Machine)','Back','m',1,'machine pullover|pullover'],
 ['Deadlift','Back','bb',0,'conventional deadlift|keo dat'],
@@ -495,7 +528,7 @@ const LIB=[
 ['Bulgarian Split Squat','Quads','db',0,'bulgarian|split squat'],
 ['Lunge','Quads','db',0,'lunges|walking lunge'],
 ['Leg Extension','Quads','m',1,'leg ext|leg extensions|da dui'],
-['Single-Leg Extension','Quads','m',1,'single leg extension|da dui mot chan'],
+['Single-Leg Extension','Quads','m',1,'single leg extension|single leg kick|leg kick|da dui mot chan'],
 ['Sissy Squat','Quads','bw',1,'sissy'],
 ['Romanian Deadlift','Hamstrings & glutes','bb',0,'rdl|romanian'],
 ['Stiff-Leg Deadlift','Hamstrings & glutes','bb',0,'stiff leg deadlift|sldl'],
@@ -552,7 +585,7 @@ function searchEx(q){
 const COARSE={'Chest':'Chest','Back':'Back','Shoulders':'Shoulders','Biceps':'Arms','Triceps':'Arms','Forearms':'Arms','Quads':'Legs','Hamstrings & glutes':'Legs','Calves':'Legs','Abs':'Abs','Full body':'Full body'};
 function muscle(name){const it=itemOf(keyOf(name));return it?COARSE[it.g]||'Other':'Other'}
 function iso(name){const it=itemOf(keyOf(name));return it?!!it.i:true}
-function rangeOf(key,name){const o=cfg('ranges').map||{};if(o[key])return o[key];const it=itemOf(key);
+function rangeOf(key,name){const o=cfg('ranges').map||{};if(o[key])return o[key];if(typeof PLANR!=='undefined'&&PLANR.has(key))return PLANR.get(key);const it=itemOf(key);
   if(it&&it.g==='Calves')return[10,15];if(it&&it.g==='Abs')return[10,20];if(it&&it.g==='Shoulders'&&it.i)return[8,15];return iso(name)?[8,12]:[6,10]}
 function incOf(g,side,name){
   const it=itemOf(keyOf(name)),e=side?'p':(it?it.e:'m'),lower=it&&COARSE[it.g]==='Legs';
@@ -643,6 +676,93 @@ function exList(){
 function exOk(){const c=canon($('ex').value.trim()),it=c&&itemOf(c);$('exok').hidden=!it;if(it)$('exok').textContent=`✓ ${it.g}${it.c?' · your own exercise':''}`}
 function pickEx(n){$('ex').value=n;$('exr').hidden=true;$('sug').innerHTML=sugHTML();exOk();const o=suggest(n,sel);if(o&&o.L&&!$('kg').value)$('side').checked=!!o.side;saveForm()}
 
+/* ================= MY PLAN (Upper / Lower, 4 days a week) ================= */
+// [exercise, working sets, rep low, rep high, what it trains]
+// Weekly hard sets: chest 10 · back 14 (lats 6, upper back 4, traps 4) · quads 10 · hamstrings 8 · biceps 6 · triceps 6 · calves 6 · side delts 3
+const PLAN={weeks:12,deload:7,order:['UA','LA','UB','LB'],days:{
+  UA:{t:'Upper A',sub:'Chest (incline press + flat fly) · Back · Arms',ex:[
+    ['Incline Chest Press (Machine)',3,6,10,'Chest · incline press'],
+    ['Pec Deck (Machine Fly)',2,8,12,'Chest · flat fly'],
+    ['Lat Pulldown',3,6,10,'Back · lats'],
+    ['T-Bar Row',2,6,10,'Back · upper back'],
+    ['Shrug',2,8,12,'Back · traps'],
+    ['Preacher Curl',3,8,12,'Biceps'],
+    ['Tricep Pushdown',3,8,12,'Triceps']]},
+  LA:{t:'Lower A',sub:'Quads focus · adductors · hamstrings · calves',ex:[
+    ['Standing Calf Raise',3,10,15,'Calves'],
+    ['Hack Squat',3,6,10,'Quads · glutes'],
+    ['Hip Adduction (Adductor)',2,8,12,'Adductors'],
+    ['Single-Leg Curl',2,8,12,'Hamstrings · each leg'],
+    ['Single-Leg Extension',2,8,12,'Quads · each leg']]},
+  UB:{t:'Upper B',sub:'Chest (flat press + incline fly) · Back · Shoulders · Arms',ex:[
+    ['Chest Press (Machine)',3,6,10,'Chest · flat press'],
+    ['Cable Fly',2,8,12,'Chest · incline fly (cables low → high)'],
+    ['Iliac Pull',3,6,10,'Back · lats'],
+    ['High Row (Machine)',2,6,10,'Back · upper back'],
+    ['Upright Row',2,8,12,'Back · traps (wide grip, to mid-chest)'],
+    ['Lateral Raise (Machine)',3,10,15,'Side delts'],
+    ['Incline Dumbbell Curl',3,8,12,'Biceps · long head'],
+    ['Overhead Cable Extension',3,8,12,'Triceps · long head']]},
+  LB:{t:'Lower B',sub:'Hinge + glutes · quads · hamstrings · calves',ex:[
+    ['Seated Calf Raise',3,10,15,'Calves'],
+    ['Leg Press',3,6,10,'Quads · glutes'],
+    ['Romanian Deadlift',3,6,10,'Hamstrings · glutes (hinge)'],
+    ['Lying Leg Curl',3,8,12,'Hamstrings'],
+    ['Leg Extension',2,8,12,'Quads']]}
+}};
+const PLANR=new Map();Object.values(PLAN.days).forEach(d=>d.ex.forEach(([n,,lo,hi])=>PLANR.set(n,[lo,hi])));
+const planCfg=()=>cfg('plan');
+function planWeek(){const s=planCfg().start;return s?Math.floor(diffD(today(),s)/7)+1:0}
+function planDayOf(date){const ks=new Set(D.sets.filter(r=>r.d===date&&isWork(r)).map(r=>keyOf(r.ex)));if(!ks.size)return null;
+  let best=null,bc=0;for(const id of PLAN.order){const c=PLAN.days[id].ex.filter(e=>ks.has(e[0])).length;if(c>bc){bc=c;best=id}}return best}
+function planActive(){const c=planCfg().cur;if(c&&c.d===today())return c.id;return planDayOf(today())}
+function planNextId(){const t=today(),td=planDayOf(t);if(td)return td;
+  const ds=[...new Set(D.sets.map(r=>r.d))].filter(d=>d<t).sort().reverse();
+  for(const d of ds){const id=planDayOf(d);if(id)return PLAN.order[(PLAN.order.indexOf(id)+1)%4]}return 'UA'}
+function doneToday(name){return D.sets.filter(r=>r.d===today()&&isWork(r)&&keyOf(r.ex)===name).length}
+function planRow(e,i){
+  const[n,sets,lo,hi,role]=e,o=suggest(n,today()),dn=doneToday(n);
+  let tg='';if(o&&o.lev!=='new'&&o.sw!=null)tg=`<span class="pl ${o.lev}">${o.lev==='up'?'↑':o.lev==='down'?'↓':'='} ${esc(fw(o.sw,o.side))} kg × ${esc(o.rt)}</span><span class="pm">last ${esc(setTxt(o.L.top))} · ${esc(niceL(o.L.d))}</span>`;
+  else tg=`<span class="pl">New: pick a weight for ${lo}–${hi} reps</span>`;
+  return `<button type="button" class="px${dn>=sets?' dn':''}" data-plx="${esc(n)}"><span class="n">${dn>=sets?'✓':i+1}</span><span class="nm"><b>${esc(n)}</b><small>${esc(role)}</small></span><span class="sr">${sets} × ${lo}–${hi}${dn?`<small>${dn}/${sets} done</small>`:''}</span><span class="sg">${tg}</span></button>`;
+}
+function planView(){
+  const pc=planCfg(),w=planWeek(),nx=planNextId(),td=planActive();
+  let h='';
+  if(!pc.start)h+=`<div class="card"><h2 style="font-size:28px">Upper / Lower · 4 days a week</h2><p class="pp">A 12-week block built from your logs. Each muscle is trained twice a week with about 10 hard sets for the big groups. Start it on the day you do your first session.</p><div class="acts"><button type="button" class="go" data-pstart="1">Start the 12-week plan today</button></div></div>`;
+  else{const pct=Math.min(100,Math.max(0,(w-1)/PLAN.weeks*100));
+    h+=`<div class="card"><div class="wkh"><h2 style="font-size:28px">${w>PLAN.weeks?'Block finished':`Week ${w} of ${PLAN.weeks}`}</h2><span class="pp">started ${esc(nice(pc.start))}</span></div><div class="wk"><i style="width:${pct.toFixed(1)}%"></i></div>
+      ${w===PLAN.deload?'<p class="dl0"><b>Deload week.</b> Do 1 working set per exercise at your usual weight, stop 3 reps short (RIR 3). Next week you come back stronger.</p>':''}
+      ${[4,8,12].includes(w)?'<p class="dl0"><b>Check-in week.</b> Weigh yourself (Day tab) and look at "Changes since start" below.</p>':''}
+      ${w>PLAN.weeks?'<p class="dl0">12 weeks done. Review the changes below, then start a new block.</p><div class="acts"><button type="button" class="ghost" data-pstart="1" style="flex:1;min-height:46px">Start a new 12-week block today</button></div>':''}</div>`}
+  h+=`<p class="pp" style="margin:14px 2px 0">${td?`Today: <b>${PLAN.days[td].t}</b>`:`Next session: <b>${PLAN.days[nx].t}</b>`} · rhythm: 2 days on, 1 off, e.g. Mon Upper A · Tue Lower A · Thu Upper B · Fri Lower B</p>`;
+  for(const id of PLAN.order){const d=PLAN.days[id],tot=d.ex.length,dn=d.ex.filter(e=>doneToday(e[0])>=e[1]).length,open=id===(td||nx);
+    h+=`<details class="blk pd"${open?' open':''}><summary class="bh"><span><h3>${d.t}${id===(td||nx)?' <span class="nx">'+(td?'today':'next')+'</span>':''}</h3><small class="pp">${esc(d.sub)}</small></span>${dn?`<span class="pp">${dn}/${tot}</span>`:''}</summary>
+      ${d.ex.map(planRow).join('')}
+      <div class="bb"><button type="button" class="go" data-pgo="${id}" style="width:100%;font-size:20px;min-height:48px">${td===id?'Continue':'Start'} ${d.t}</button></div></details>`}
+  h+=`<div class="card"><h2 style="font-size:24px">How to run it</h2><ul class="rules">
+    <li>Warm up with 1–2 light sets, then do the working sets shown. Take the last working set to 0–1 reps left (RIR 0–1).</li>
+    <li>Rest 2–3 minutes on big lifts, 1.5–2 on small ones.</li>
+    <li>Use the weight the app suggests. Hit the top of the rep range on your first working set → next time it adds the smallest step.</li>
+    <li>Chest rule: incline press pairs with flat fly (Upper A), flat press pairs with incline fly (Upper B).</li>
+    <li>Week ${PLAN.deload} is a deload. Weeks 4, 8 and 12 are check-ins.</li>
+    <li>Keep the same exercises for the 12 weeks so progress is comparable. If a machine is taken, swap to the closest one and note it.</li></ul></div>`;
+  // changes since start: top set before/at start vs latest (no multiplied numbers)
+  if(pc.start){const g=groups(),rows=[];
+    for(const id of PLAN.order)for(const[n]of PLAN.days[id].ex){const o=g.get(n);if(!o)continue;const ss=sessions(o,'9999');if(!ss.length)continue;
+      const before=ss.filter(s=>s.d<pc.start),after=ss.filter(s=>s.d>=pc.start),base=before[0]||after[after.length-1],last=ss[0];
+      if(base&&last&&base!==last)rows.push(`<div class="cg2"><span>${esc(n)}</span><span>${esc(setTxt(base.top))} → <b>${esc(setTxt(last.top))}</b></span></div>`)}
+    const bws=D.days.filter(d=>d.bw).sort((a,b)=>a.id<b.id?-1:1),b0=bws.filter(d=>d.id<=pc.start).pop()||bws[0],b1=bws[bws.length-1];
+    if(b0&&b1&&b0!==b1)rows.unshift(`<div class="cg2"><span>Body weight</span><span>${fmt(b0.bw)} → <b>${fmt(b1.bw)} kg</b></span></div>`);
+    h+=`<div class="card"><h2 style="font-size:24px">Changes since start</h2>${rows.length?rows.join(''):'<p class="pp">Shows up once you have logged plan exercises after the start date.</p>'}</div>`}
+  $('plan').innerHTML=h;
+}
+function planStrip(){
+  if(sel!==today()||!planCfg().start){$('pstrip').innerHTML='';return}
+  const id=planActive()||planNextId(),d=PLAN.days[id],nxt=d.ex.find(e=>doneToday(e[0])<e[1]),dn=d.ex.filter(e=>doneToday(e[0])>=e[1]).length;
+  $('pstrip').innerHTML=nxt?`<div class="pstr"><span>${esc(d.t)} · ${dn}/${d.ex.length} done<br><b>Next: ${esc(nxt[0])}</b> <small>${nxt[1]} × ${nxt[2]}–${nxt[3]}</small></span><button type="button" data-plx="${esc(nxt[0])}">Go</button></div>`:`<div class="pstr"><span><b>${esc(d.t)} complete.</b> Nice work.</span></div>`;
+}
+
 /* ================= LOCAL STORAGE ================= */
 function load(){for(const n in K){try{const v=JSON.parse(localStorage.getItem(K[n])||'[]');D[n]=Array.isArray(v)?v:[]}catch{D[n]=[]}}migrate()}
 function save(n){try{localStorage.setItem(K[n],JSON.stringify(D[n]))}catch{toast("Couldn't save, storage may be full")}}
@@ -657,6 +777,8 @@ function migrate(){let ch=false;D.sets.forEach(r=>{if(r.mig)return;r.mig=1;ch=tr
   D.sets.forEach(r=>{if((r.mig||0)>=2)return;r.mig=2;ch=true;const c=canon(r.ex);
     if(c){if(c!==r.ex){r.ex0=r.ex;r.ex=c}}else{const nm=String(r.ex).trim();if(!list.some(x=>ck(x.n)===ck(nm))){list.push({n:nm,g:'Other'});cc=true}}});
   if(cc){const i=D.cfg.findIndex(x=>x.id==='custom'),d={id:'custom',list};i<0?D.cfg.push(d):D.cfg[i]=d;save('cfg')}
+  { const cu=cfg('custom');if((cu.list||[]).some(x=>LIBK.has(ck(x.n)))){cu.list=cu.list.filter(x=>!LIBK.has(ck(x.n)));save('cfg')} }
+  D.sets.forEach(r=>{if((r.mig||0)>=3)return;r.mig=3;ch=true;const c=canon(r.ex);if(c&&c!==r.ex){r.ex0=r.ex0||r.ex;r.ex=c}});
   // Old Vietnamese labels saved in data → English (safe to run every time)
   const SL={"Sáng":"Breakfast","Trưa":"Lunch","Phụ":"Snack","Tối":"Dinner"},UN={"quả":"pc","chén":"bowl","lát":"slice","ổ":"pc","tô":"bowl","phần":"serving","đĩa":"plate","gói":"pack","hũ":"cup","muỗng":"scoop","muỗng canh":"tbsp","ly":"glass","lon":"can"},CT={"Đi bộ":"Walking","Đi bộ dốc":"Incline walk","Chạy bộ":"Running","Đạp xe":"Cycling","Leo cầu thang":"Stair climber","Bơi":"Swimming","Khác":"Other"},RS={"Nghỉ theo lịch":"Scheduled rest","Bận":"Busy","Mệt / đau":"Tired / sore","Ốm":"Sick"},GR={"Ngực":"Chest","Lưng":"Back","Vai":"Shoulders","Tay trước":"Biceps","Tay sau":"Triceps","Cẳng tay":"Forearms","Đùi trước":"Quads","Đùi sau & mông":"Hamstrings & glutes","Bắp chân":"Calves","Bụng":"Abs","Toàn thân":"Full body","Khác":"Other"},FM={"Ức gà (chín)":"Chicken breast (cooked)","Đùi gà bỏ da (chín)":"Chicken thigh, skinless (cooked)","Thịt bò nạc (chín)":"Lean beef (cooked)","Thịt heo nạc (chín)":"Lean pork (cooked)","Cá hồi (chín)":"Salmon (cooked)","Cá basa (chín)":"Basa fish (cooked)","Tôm (chín)":"Shrimp (cooked)","Đậu phụ":"Tofu","Trứng gà":"Egg","Lòng trắng trứng":"Egg white","Cơm trắng":"White rice","Cơm trắng (chén)":"White rice (bowl)","Khoai lang luộc":"Boiled sweet potato","Yến mạch":"Oats","Bánh mì sandwich":"Sandwich bread","Bánh mì thịt":"Banh mi (pork)","Phở bò":"Pho (beef)","Bún bò Huế":"Bun bo Hue","Bún chả":"Bun cha","Cơm tấm sườn":"Com tam (broken rice, pork chop)","Cơm gà":"Com ga (chicken rice)","Hủ tiếu":"Hu tieu","Bánh cuốn":"Banh cuon","Xôi":"Xoi (sticky rice)","Mì gói":"Instant noodles","Rau luộc":"Boiled vegetables","Bông cải xanh":"Broccoli","Chuối":"Banana","Táo":"Apple","Sữa tươi không đường":"Unsweetened milk","Sữa chua":"Yogurt","Bơ đậu phộng":"Peanut butter","Hạnh nhân":"Almonds","Dầu ăn":"Cooking oil","Cà phê sữa đá":"Iced milk coffee","Trà sữa trân châu":"Bubble milk tea","Nước ngọt có ga":"Soda","Bia":"Beer"};
   let cm=false;D.meals.forEach(x=>{if(SL[x.m]){x.m=SL[x.m];cm=true}if(FM[x.name]){x.name=FM[x.name];cm=true}if(UN[x.unit]){x.unit=UN[x.unit];cm=true}});if(cm)save('meals');
@@ -738,7 +860,7 @@ function logView(){
   $('lsum').textContent=list.length?`${list.filter(isWork).length} sets · ${gg.size} exercises`:'';
   $('today').innerHTML=list.length?[...gg.values()].map(o=>`<div class="grp"><div class="gh"><b>${esc(o.name)}</b><span>${o.sets.filter(isWork).length} sets</span></div><ol>${o.sets.map((r,i)=>`<li class="${r.id===editing?'on':''}"><button type="button" class="set" data-ed="${esc(r.id)}" aria-label="Edit set ${i+1}"><span class="n">${i+1}</span><span class="w">${esc(setTxt(r))}</span><span class="m">${PRS.has(r.id)?'<span class="pr">PR</span> ':''}${esc(tag(r))}${r.note?`<i>${esc(r.note)}</i>`:''}</span></button><button type="button" class="x" data-del="sets:${esc(r.id)}" aria-label="Delete set">×</button></li>`).join('')}</ol></div>`).join('')
     :'<p class="empty">No sets for this day yet. Pick an exercise above and the app will suggest a weight.</p>';
-  $('sug').innerHTML=sugHTML();exOk();
+  $('sug').innerHTML=sugHTML();exOk();planStrip();
 }
 function stopEdit(){editing=null;$('save').textContent='Save set';$('cancel').hidden=true;render()}
 function loadSet(r,edit){
@@ -828,7 +950,7 @@ async function importJson(file){
 }
 
 /* ================= RENDER ================= */
-function setTab(t){tab=t;if(t!=='day')calOpen=false;for(const x of['day','log','meal','prog']){$('p-'+x).hidden=t!==x;$('t-'+x).setAttribute('aria-selected',t===x)}$('dates').hidden=t==='prog';scrollTo(0,0);render()}
+function setTab(t){tab=t;if(t!=='day')calOpen=false;for(const x of['day','log','plan','meal','prog']){$('p-'+x).hidden=t!==x;$('t-'+x).setAttribute('aria-selected',t===x)}$('dates').hidden=t==='prog'||t==='plan';scrollTo(0,0);render()}
 function render(){
   calcPR();
   const tr=new Set(D.sets.filter(isWork).map(r=>r.d)),t=today(),ym=t.slice(0,7),mo=[...tr].filter(d=>d.startsWith(ym)).length,st=streak();
@@ -839,6 +961,7 @@ function render(){
   if(tab==='log')logView();
   if(tab==='meal')mealView();
   if(tab==='prog')progView();
+  if(tab==='plan')planView();
   remind();
 }
 function go(d){sel=d;if(calOpen){const x=pd(d);calM=[x.getFullYear(),x.getMonth()]}render()}
@@ -850,7 +973,7 @@ $('f').addEventListener('submit',e=>{
   if(!ex){toast('Pick an exercise from the list');$('ex').focus();exList();return}
   if(reps==null){toast('Enter reps');return}
   const old=editing&&D.sets.find(r=>r.id===editing),d=old?old.d:sel;
-  const r={id:old?old.id:uid(),d,day:$('day').value,ex,kg:num($('kg').value)??0,side:$('side').checked,reps,rir:num($('rir').value),rpe:num($('rpe').value),st:$('stype').value,note:$('note').value.trim(),ts:old?old.ts:Date.now(),mig:2};
+  const r={id:old?old.id:uid(),d,day:$('day').value,ex,kg:num($('kg').value)??0,side:$('side').checked,reps,rir:num($('rir').value),rpe:num($('rpe').value),st:$('stype').value,note:$('note').value.trim(),ts:old?old.ts:Date.now(),mig:3};
   const n=D.sets.filter(x=>x.d===d&&keyOf(x.ex)===keyOf(ex)&&x.id!==r.id&&isWork(x)).length+1;
   if(dayDoc(d).rest)put('days',{...dayDoc(d),rest:false,reason:''});
   $('note').value='';$('stype').value='';put('sets',r);
@@ -873,6 +996,9 @@ document.addEventListener('click',e=>{
   if(!e.target.closest('#ex,#exr'))$('exr').hidden=true;
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pick){pickEx(b.dataset.pick);return}
+  if(b.dataset.plx){sel=today();setTab('log');pickEx(b.dataset.plx);$('f').scrollIntoView({block:'start'});return}
+  if(b.dataset.pgo){if(planCfg().start)put('cfg',{...planCfg(),id:'plan',cur:{d:today(),id:b.dataset.pgo}});const d=PLAN.days[b.dataset.pgo],n=(d.ex.find(e=>doneToday(e[0])<e[1])||d.ex[0])[0];sel=today();setTab('log');pickEx(n);$('f').scrollIntoView({block:'start'});return}
+  if(b.dataset.pstart){if(planCfg().start&&!confirm('Start a new 12-week block from today?'))return;put('cfg',{id:'plan',start:today()});toast('Plan started. Week 1!');return}
   if(b.dataset.addex!=null){const nm=b.dataset.addex.trim().replace(/\s+/g,' ');if(!nm)return;const c=canon(nm);if(c){pickEx(c);return}
     const g=prompt(`Muscle group for "${nm}"? (Chest, Back, Shoulders, Biceps, Triceps, Forearms, Quads, Hamstrings & glutes, Calves, Abs)`,'Other');if(g===null)return;
     const cu=cfg('custom');put('cfg',{id:'custom',list:[...(cu.list||[]),{n:nm,g:(g||'Other').trim()}]});pickEx(nm);toast('Added your exercise');return}
