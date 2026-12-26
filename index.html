@@ -154,7 +154,8 @@ input,select{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border:1
 .exr button:active{background:var(--accs)}
 .exr small{color:var(--mut);font-size:13px;white-space:nowrap}
 .exr .hd{padding:6px 12px;font-size:12px;font-weight:600;color:var(--mut);background:var(--card);border-bottom:1px solid var(--line)}
-.exr .add{color:var(--acc2);font-weight:600}
+.exr .gchips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
+.exr .gchips button{width:auto;min-height:38px;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--acc2)}
 .exok{font-size:13px;color:var(--acc2);font-weight:600;margin-top:4px}
 
 .grp{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
@@ -206,8 +207,7 @@ h2{font-size:30px}
 .drow .x{width:40px}
 .rrow{grid-template-columns:96px minmax(0,1fr) 40px}
 .ssb .st{grid-template-columns:38px minmax(0,1fr) 38px}
-input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-input[type=number]{-moz-appearance:textfield;appearance:textfield}
+
 .addrow{border:1.5px solid var(--line);background:none;border-radius:10px;min-height:44px;font-weight:600;color:var(--acc2)}
 .sug2{font-size:14px}
 .sug2:empty{display:none}
@@ -311,8 +311,8 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
     <div class="bh"><h3>Activity &amp; rest</h3></div>
     <div class="bb act">
       <div class="row">
-        <div><label for="steps">Steps</label><input id="steps" type="number" inputmode="numeric" min="0" placeholder="e.g. 8000"></div>
-        <div><label for="bw">Body weight (kg)</label><input id="bw" type="number" inputmode="decimal" min="0" step="0.1" placeholder="optional"></div>
+        <div><label for="steps">Steps</label><input id="steps" type="text" inputmode="numeric" min="0" placeholder="e.g. 8000"></div>
+        <div><label for="bw">Body weight (kg)</label><input id="bw" type="text" inputmode="decimal" min="0" step="0.1" placeholder="optional"></div>
         <button type="button" id="savestep">Save</button>
       </div>
       <div>
@@ -320,7 +320,7 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
         <div id="clist"></div>
         <div class="row" style="margin-top:6px">
           <div style="flex:1.3"><select id="ctype" aria-label="Cardio type"><option>Walking</option><option>Incline walk</option><option>Running</option><option>Cycling</option><option>Stair climber</option><option>Swimming</option><option>Other</option></select></div>
-          <div><input id="cmin" type="number" inputmode="numeric" min="0" placeholder="Min" aria-label="Minutes"></div>
+          <div><input id="cmin" type="text" inputmode="numeric" min="0" placeholder="Min" aria-label="Minutes"></div>
           <button type="button" id="addc">Add</button>
         </div>
         <input id="cnote" placeholder="Cardio note, e.g. incline 10, speed 5" style="margin-top:6px" aria-label="Cardio note">
@@ -336,16 +336,16 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
 
 <!-- WORKOUT -->
 <section class="wrap" id="p-log" hidden>
-<form id="f" autocomplete="off">
+<form id="f" autocomplete="off" novalidate>
   <div id="pstrip"></div>
   <div class="dl">Logging for <b id="ldate"></b></div>
   <div class="ex"><label for="ex">Exercise</label><input id="ex" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type to search, e.g. pulldown, chest press"><div id="exr" class="exr" hidden></div><div id="exok" class="exok" hidden></div></div>
   <div id="sug"></div>
   <div class="g2">
-    <div><label for="kg">Weight (kg)</label><div class="st"><button type="button" data-st="kg,-1" aria-label="Less weight">−</button><input id="kg" type="number" inputmode="decimal" step="0.25" min="0" placeholder="0"><button type="button" data-st="kg,1" aria-label="More weight">+</button></div></div>
-    <div><label for="reps">Reps</label><div class="st"><button type="button" data-st="reps,-1" aria-label="Fewer reps">−</button><input id="reps" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"><button type="button" data-st="reps,1" aria-label="More reps">+</button></div></div>
-    <div><label for="rir">RIR</label><div class="st"><button type="button" data-st="rir,-1" aria-label="Lower RIR">−</button><input id="rir" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rir,1" aria-label="Higher RIR">+</button></div></div>
-    <div><label for="rpe">RPE</label><div class="st"><button type="button" data-st="rpe,-0.5" aria-label="Lower RPE">−</button><input id="rpe" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rpe,0.5" aria-label="Higher RPE">+</button></div></div>
+    <div><label for="kg">Weight (kg)</label><div class="st"><button type="button" data-st="kg,-1" aria-label="Less weight">−</button><input id="kg" type="text" inputmode="decimal" step="0.25" min="0" placeholder="0"><button type="button" data-st="kg,1" aria-label="More weight">+</button></div></div>
+    <div><label for="reps">Reps</label><div class="st"><button type="button" data-st="reps,-1" aria-label="Fewer reps">−</button><input id="reps" type="text" inputmode="decimal" step="0.5" min="0" placeholder="0"><button type="button" data-st="reps,1" aria-label="More reps">+</button></div></div>
+    <div><label for="rir">RIR</label><div class="st"><button type="button" data-st="rir,-1" aria-label="Lower RIR">−</button><input id="rir" type="text" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rir,1" aria-label="Higher RIR">+</button></div></div>
+    <div><label for="rpe">RPE</label><div class="st"><button type="button" data-st="rpe,-0.5" aria-label="Lower RPE">−</button><input id="rpe" type="text" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rpe,0.5" aria-label="Higher RPE">+</button></div></div>
   </div>
   <label class="chk"><input type="checkbox" id="side"> Weight per side (plate-loaded, shown as 50+50)</label>
   <label class="chk"><input type="checkbox" id="link" checked> Auto RPE = 10 − RIR</label>
@@ -359,9 +359,9 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
     <div class="ex"><label for="ex2">Exercise B</label><input id="ex2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type to search"><div id="ex2r" class="exr" hidden></div></div>
     <div id="sug2" class="sug2"></div>
     <div class="g2">
-      <div><label for="kg2">Weight B (kg)</label><div class="st"><button type="button" data-st="kg2,-1" aria-label="Less weight B">−</button><input id="kg2" type="number" inputmode="decimal" step="0.25" min="0" placeholder="0"><button type="button" data-st="kg2,1" aria-label="More weight B">+</button></div></div>
-      <div><label for="reps2">Reps B</label><div class="st"><button type="button" data-st="reps2,-1" aria-label="Fewer reps B">−</button><input id="reps2" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"><button type="button" data-st="reps2,1" aria-label="More reps B">+</button></div></div>
-      <div><label for="rir2">RIR B</label><div class="st"><button type="button" data-st="rir2,-1" aria-label="Lower RIR B">−</button><input id="rir2" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rir2,1" aria-label="Higher RIR B">+</button></div></div>
+      <div><label for="kg2">Weight B (kg)</label><div class="st"><button type="button" data-st="kg2,-1" aria-label="Less weight B">−</button><input id="kg2" type="text" inputmode="decimal" step="0.25" min="0" placeholder="0"><button type="button" data-st="kg2,1" aria-label="More weight B">+</button></div></div>
+      <div><label for="reps2">Reps B</label><div class="st"><button type="button" data-st="reps2,-1" aria-label="Fewer reps B">−</button><input id="reps2" type="text" inputmode="decimal" step="0.5" min="0" placeholder="0"><button type="button" data-st="reps2,1" aria-label="More reps B">+</button></div></div>
+      <div><label for="rir2">RIR B</label><div class="st"><button type="button" data-st="rir2,-1" aria-label="Lower RIR B">−</button><input id="rir2" type="text" inputmode="decimal" step="0.5" min="0" max="10" placeholder="–"><button type="button" data-st="rir2,1" aria-label="Higher RIR B">+</button></div></div>
       <div><label for="tempo2">Tempo B</label><input id="tempo2" inputmode="numeric" autocomplete="off" placeholder="e.g. 3-1-1-0"></div>
       <label class="chk" style="min-height:46px"><input type="checkbox" id="side2"> Per side</label>
     </div>
@@ -384,21 +384,21 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
     <div class="kb"><i id="kbar" style="width:0"></i></div>
     <div class="mac" id="mac"></div>
   </div>
-  <form id="mf" autocomplete="off">
+  <form id="mf" autocomplete="off" novalidate>
     <div class="dl">Logging for <b id="mdate"></b></div>
     <div class="ex"><label for="fd">Food</label><input id="fd" list="fdl" placeholder="e.g. Chicken breast, White rice, Pho"><datalist id="fdl"></datalist></div>
     <div id="fhint" class="hint"></div>
     <div class="g2">
-      <div><label for="fq">Amount</label><div class="st"><button type="button" data-st="fq,-1" aria-label="Less">−</button><input id="fq" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><button type="button" data-st="fq,1" aria-label="More">+</button></div><div class="fu" id="fu">serving</div></div>
+      <div><label for="fq">Amount</label><div class="st"><button type="button" data-st="fq,-1" aria-label="Less">−</button><input id="fq" type="text" inputmode="decimal" min="0" step="any" placeholder="0"><button type="button" data-st="fq,1" aria-label="More">+</button></div><div class="fu" id="fu">serving</div></div>
       <div><label for="fm">Meal</label><select id="fm"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select></div>
     </div>
     <div id="man" hidden>
       <label>New food: enter nutrition for the amount above</label>
       <div class="g4">
-        <div><label for="mk">kcal</label><input id="mk" type="number" inputmode="decimal" min="0"></div>
-        <div><label for="mp">Protein</label><input id="mp" type="number" inputmode="decimal" min="0"></div>
-        <div><label for="mc">Carb</label><input id="mc" type="number" inputmode="decimal" min="0"></div>
-        <div><label for="mfat">Fat</label><input id="mfat" type="number" inputmode="decimal" min="0"></div>
+        <div><label for="mk">kcal</label><input id="mk" type="text" inputmode="decimal" min="0"></div>
+        <div><label for="mp">Protein</label><input id="mp" type="text" inputmode="decimal" min="0"></div>
+        <div><label for="mc">Carb</label><input id="mc" type="text" inputmode="decimal" min="0"></div>
+        <div><label for="mfat">Fat</label><input id="mfat" type="text" inputmode="decimal" min="0"></div>
       </div>
       <label class="chk"><input type="checkbox" id="fsave" checked> Save to "My foods" so it auto-calculates next time</label>
     </div>
@@ -421,10 +421,10 @@ footer{height:calc(90px + env(safe-area-inset-bottom))}
   <div class="card">
     <h2 style="font-size:26px">Goals</h2>
     <div class="g2">
-      <div><label for="gk">Calories per day</label><input id="gk" type="number" inputmode="numeric" min="0" placeholder="e.g. 2500"></div>
-      <div><label for="gp">Protein (g)</label><input id="gp" type="number" inputmode="numeric" min="0" placeholder="e.g. 150"></div>
-      <div><label for="gw">Workouts per week</label><input id="gw" type="number" inputmode="numeric" min="1" max="7" placeholder="3"></div>
-      <div><label for="gs">Steps per day</label><input id="gs" type="number" inputmode="numeric" min="0" placeholder="e.g. 8000"></div>
+      <div><label for="gk">Calories per day</label><input id="gk" type="text" inputmode="numeric" min="0" placeholder="e.g. 2500"></div>
+      <div><label for="gp">Protein (g)</label><input id="gp" type="text" inputmode="numeric" min="0" placeholder="e.g. 150"></div>
+      <div><label for="gw">Workouts per week</label><input id="gw" type="text" inputmode="numeric" min="1" max="7" placeholder="3"></div>
+      <div><label for="gs">Steps per day</label><input id="gs" type="text" inputmode="numeric" min="0" placeholder="e.g. 8000"></div>
     </div>
     <div class="acts"><button type="button" class="ghost" id="gsave" style="flex:1;min-height:46px">Save goals</button></div>
   </div>
@@ -465,7 +465,7 @@ const SLOTS=['Breakfast','Lunch','Snack','Dinner'];
 const STYPE={drop:'drop set',rp:'rest-pause',ss:'superset',warm:'warm-up'};
 const F=['ex','kg','reps','rir','rpe','side','link','stype','day','note','ex2','kg2','side2','tempo','tempo2','fex','fd','fq','fm','mk','mp','mc','mfat','fsave'];
 let sel=today(),tab='day',calOpen=false,calM=null,editing=null,lastDel=null,tt,lastFood='',PRS=new Set();
-const num=v=>v===''||v==null||isNaN(+v)?null:+v;
+const num=v=>{if(v==null)return null;const t=String(v).trim().replace(',','.');return t===''||isNaN(+t)?null:+t};
 const r1=n=>Math.round(n*10)/10;
 const fmt=n=>n==null||isNaN(n)?'–':(+n).toLocaleString('en-US',{maximumFractionDigits:2});
 const fw=(kg,side)=>side?`${fmt(kg)}+${fmt(kg)}`:fmt(kg);
@@ -602,21 +602,27 @@ const LIB=[
 const strip=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
 const ck=s=>strip(s).replace(/[^a-z0-9]+/g,'');
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
-const customs=()=>(cfg('custom').list||[]).map(c=>({n:c.n,g:c.g||'Other',e:c.e||'m',i:c.i??1,a:[],c:1}));
-function allEx(){return[...LIB,...customs()]}
+let CUS=null,ALLX=null,GC=null,CC=new Map();
+const resetCache=()=>{CUS=null;ALLX=null;GC=null;CC=new Map()};
+const hay=it=>[it.n,...it.a].map(s=>{const h=strip(s);return{h,hc:h.replace(/[^a-z0-9]/g,''),ws:h.split(/[^a-z0-9]+/)}});
+const LIBH=new Map();
+const customs=()=>CUS||(CUS=(cfg('custom').list||[]).map(c=>({n:c.n,g:c.g||'Other',e:c.e||'m',i:c.i??1,a:[],c:1})));
+function allEx(){return ALLX||(ALLX=[...LIB,...customs()])}
 const LIBK=new Map();LIB.forEach(it=>{[it.n,...it.a].forEach(s=>{const k=ck(s);if(k&&!LIBK.has(k))LIBK.set(k,it.n)})});
 function itemOf(name){return allEx().find(it=>it.n===name)||null}
 // Canonical name: an exact library name, or one of its other names
-function canon(name){if(!name)return null;if(itemOf(name))return name;const k=ck(name);if(LIBK.has(k))return LIBK.get(k);const c=customs().find(x=>ck(x.n)===k);return c?c.n:null}
+function canon(name){if(!name)return null;if(CC.has(name))return CC.get(name);const v=canon0(name);CC.set(name,v);return v}
+function canon0(name){if(itemOf(name))return name;const k=ck(name);if(LIBK.has(k))return LIBK.get(k);const c=customs().find(x=>ck(x.n)===k);return c?c.n:null}
 const keyOf=name=>canon(name)||String(name).trim();
-function groups(){const g=new Map();D.sets.slice().sort((a,b)=>a.ts-b.ts).forEach(r=>{const k=keyOf(r.ex);if(!g.has(k))g.set(k,{key:k,name:k,sets:[]});g.get(k).sets.push(r)});return g}
+function groups(){if(GC)return GC;const g=new Map();D.sets.slice().sort((a,b)=>a.ts-b.ts).forEach(r=>{const k=keyOf(r.ex);if(!g.has(k))g.set(k,{key:k,name:k,sets:[]});g.get(k).sets.push(r)});GC=g;return g}
 // Search: prefix, every word, substring, or one typo
 function searchEx(q){
   const n=strip(q).replace(/[^a-z0-9]+/g,' ').trim();if(!n)return[];
   const toks=n.split(' '),cq=toks.join(''),use=new Map();D.sets.forEach(r=>{const k=keyOf(r.ex);use.set(k,(use.get(k)||0)+1)});
   const out=[];
   for(const it of allEx()){let best=0;
-    for(const s of[it.n,...it.a]){const h=strip(s),hc=h.replace(/[^a-z0-9]/g,''),ws=h.split(/[^a-z0-9]+/);let sc=0;
+    if(!LIBH.has(it.n))LIBH.set(it.n,hay(it));
+    for(const{hc,ws}of LIBH.get(it.n)){let sc=0;
       if(hc===cq)sc=5;else if(hc.startsWith(cq))sc=4;else if(toks.every(t=>ws.some(w=>w.startsWith(t))))sc=3;else if(cq.length>=3&&hc.includes(cq))sc=2;else if(cq.length>=7&&lev(cq,hc.slice(0,cq.length))<=1)sc=1;
       if(sc>best)best=sc}
     if(best)out.push({it,sc:best+(use.get(it.n)?0.5:0),u:use.get(it.n)||0})}
@@ -624,6 +630,7 @@ function searchEx(q){
 }
 
 /* ================= EXERCISE TYPE ================= */
+const GROUPS=['Chest','Back','Shoulders','Biceps','Triceps','Forearms','Quads','Hamstrings & glutes','Calves','Abs','Full body','Other'];
 const COARSE={'Chest':'Chest','Back':'Back','Shoulders':'Shoulders','Biceps':'Arms','Triceps':'Arms','Forearms':'Arms','Quads':'Legs','Hamstrings & glutes':'Legs','Calves':'Legs','Abs':'Abs','Full body':'Full body'};
 function muscle(name){const it=itemOf(keyOf(name));return it?COARSE[it.g]||'Other':'Other'}
 function iso(name){const it=itemOf(keyOf(name));return it?!!it.i:true}
@@ -713,7 +720,7 @@ function exList(f){f=f==='ex2'?'ex2':'ex';const res0=$(f+'r');
   if(!q){const r=recentEx();h=r.length?`<div class="hd">Recent</div>${r.map(it=>`<button type="button" data-pick="${esc(it.n)}" data-for="${f}"><span>${esc(it.n)}</span><small>${esc(it.g)}</small></button>`).join('')}`:'';h+=`<div class="hd">Type to search ${allEx().length} exercises</div>`}
   else{const res=searchEx(q);h=res.map(({it,u})=>`<button type="button" data-pick="${esc(it.n)}" data-for="${f}"><span>${esc(it.n)}</span><small>${esc(it.g)}${u?` · ${u} set`:''}</small></button>`).join('');
     if(!res.length)h=`<div class="hd">No exercise matches "${esc(q)}"</div>`;
-    if(!res.length||res[0].sc<4)h+=`<button type="button" class="add" data-addex="${esc(q)}" data-for="${f}"><span>+ Not listed? Add "${esc(q)}" as your own exercise</span></button>`}
+    if(!res.length||res[0].sc<4)h+=`<div class="hd">Not listed? Add "${esc(q)}" as your own exercise. Tap its muscle group:</div><div class="gchips">${GROUPS.map(g=>`<button type="button" data-addex="${esc(q)}" data-g="${esc(g)}" data-for="${f}">${esc(g)}</button>`).join('')}</div>`}
   res0.innerHTML=h;res0.hidden=!h;
 }
 function exOk(){const c=canon($('ex').value.trim()),it=c&&itemOf(c);$('exok').hidden=!it;if(it)$('exok').textContent=`✓ ${it.g}${it.c?' · your own exercise':''}`}
@@ -811,8 +818,8 @@ function planStrip(){
 }
 
 /* ================= LOCAL STORAGE ================= */
-function load(){for(const n in K){try{const v=JSON.parse(localStorage.getItem(K[n])||'[]');D[n]=Array.isArray(v)?v:[]}catch{D[n]=[]}}migrate()}
-function save(n){try{localStorage.setItem(K[n],JSON.stringify(D[n]))}catch{toast("Couldn't save, storage may be full")}}
+function load(){for(const n in K){try{const v=JSON.parse(localStorage.getItem(K[n])||'[]');D[n]=Array.isArray(v)?v:[]}catch{D[n]=[]}}resetCache();migrate();resetCache()}
+function save(n){resetCache();try{localStorage.setItem(K[n],JSON.stringify(D[n]))}catch{toast("Couldn't save, storage may be full")}}
 // Old data: "50+50" in the note with kg summed to 100 → 50 per side; "drop"/"rest-pause" in the note → set type.
 function migrate(){let ch=false;D.sets.forEach(r=>{if(r.mig)return;r.mig=1;ch=true;let n=String(r.note||'');
   const m=n.match(/^\s*(\d+(?:[.,]\d+)?)\s*\+\s*(\d+(?:[.,]\d+)?)\s*(,\s*)?/);
@@ -925,8 +932,8 @@ function logView(){
 let DR=[],RP=[];
 function dropRows(){
   const sd=$('side').checked?' per side':'';
-  $('drops').innerHTML=DR.map((d,i)=>`<div class="drow"><span class="i">Drop ${i+1}</span><input data-di="${i}" data-dk="kg" type="number" inputmode="decimal" step="0.25" min="0" placeholder="kg${sd}" value="${d.kg??''}" aria-label="Drop ${i+1} weight"><span class="xx">×</span><input data-di="${i}" data-dk="reps" type="number" inputmode="decimal" step="0.5" min="0" placeholder="reps" value="${d.reps??''}" aria-label="Drop ${i+1} reps"><button type="button" class="x" data-ddel="${i}" aria-label="Remove drop ${i+1}">×</button></div>`).join('');
-  $('rps').innerHTML=RP.map((v,i)=>`<div class="drow rrow"><span class="i">After pause ${i+1}</span><input data-ri="${i}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="reps" value="${v??''}" aria-label="Mini-set ${i+1} reps"><button type="button" class="x" data-rdel="${i}" aria-label="Remove mini-set ${i+1}">×</button></div>`).join('');
+  $('drops').innerHTML=DR.map((d,i)=>`<div class="drow"><span class="i">Drop ${i+1}</span><input data-di="${i}" data-dk="kg" type="text" inputmode="decimal" step="0.25" min="0" placeholder="kg${sd}" value="${d.kg??''}" aria-label="Drop ${i+1} weight"><span class="xx">×</span><input data-di="${i}" data-dk="reps" type="text" inputmode="decimal" step="0.5" min="0" placeholder="reps" value="${d.reps??''}" aria-label="Drop ${i+1} reps"><button type="button" class="x" data-ddel="${i}" aria-label="Remove drop ${i+1}">×</button></div>`).join('');
+  $('rps').innerHTML=RP.map((v,i)=>`<div class="drow rrow"><span class="i">After pause ${i+1}</span><input data-ri="${i}" type="text" inputmode="decimal" step="0.5" min="0" placeholder="reps" value="${v??''}" aria-label="Mini-set ${i+1} reps"><button type="button" class="x" data-rdel="${i}" aria-label="Remove mini-set ${i+1}">×</button></div>`).join('');
 }
 function typeUI(){const st=$('stype').value;
   if(st==='drop'&&!DR.length)addDrop();if(st==='rp'&&!RP.length)RP.push(null);
@@ -1018,7 +1025,7 @@ async function importJson(file){
   if(!data||data.app!=='so-tap'||!Array.isArray(data.sets)){toast('Not a Lift Log backup file');return}
   const cnt={};let add=0;const before=JSON.stringify(D);
   for(const n in K){const inc=Array.isArray(data[n])?data[n].filter(x=>x&&typeof x.id==='string'):[];cnt[n]=inc.length;const map=new Map(D[n].map(x=>[x.id,x]));inc.forEach(x=>{if(!map.has(x.id))add++;map.set(x.id,x)});D[n]=[...map.values()]}
-  if(!confirm(`Import ${cnt.sets} sets, ${cnt.meals} foods and ${cnt.days} days from this file?\nMatching entries are updated; everything else on this phone stays.`)){Object.assign(D,JSON.parse(before));return}
+  if(!confirm(`Import ${cnt.sets} sets, ${cnt.meals} foods and ${cnt.days} days from this file?\nMatching entries are updated; everything else on this phone stays.`)){Object.assign(D,JSON.parse(before));resetCache();return}
   migrate();for(const n in K)save(n);render();toast(`Imported, ${add} new entries`);
 }
 
@@ -1085,9 +1092,8 @@ document.addEventListener('click',e=>{
   if(b.dataset.plx){sel=today();setTab('log');pickEx(b.dataset.plx);$('f').scrollIntoView({block:'start'});return}
   if(b.dataset.pgo){if(planCfg().start)put('cfg',{...planCfg(),id:'plan',cur:{d:today(),id:b.dataset.pgo}});const d=PLAN.days[b.dataset.pgo],n=(d.ex.find(e=>doneToday(e[0])<e[1])||d.ex[0])[0];sel=today();setTab('log');pickEx(n);$('f').scrollIntoView({block:'start'});return}
   if(b.dataset.pstart){if(planCfg().start&&!confirm('Start a new 12-week block from today?'))return;put('cfg',{id:'plan',start:today()});toast('Plan started. Week 1!');return}
-  if(b.dataset.addex!=null){const nm=b.dataset.addex.trim().replace(/\s+/g,' '),fo=b.dataset.for;if(!nm)return;const c=canon(nm);if(c){pickEx(c,fo);return}
-    const g=prompt(`Muscle group for "${nm}"? (Chest, Back, Shoulders, Biceps, Triceps, Forearms, Quads, Hamstrings & glutes, Calves, Abs)`,'Other');if(g===null)return;
-    const cu=cfg('custom');put('cfg',{id:'custom',list:[...(cu.list||[]),{n:nm,g:(g||'Other').trim()}]});pickEx(nm,fo);toast('Added your exercise');return}
+  if(b.dataset.addex!=null){const nm=b.dataset.addex.trim().replace(/\s+/g,' ').replace(/(^|\s)(\S)/g,(m,a,c)=>a+c.toUpperCase()),fo=b.dataset.for;if(!nm)return;const c=canon(nm);if(c){pickEx(c,fo);return}
+    const g=b.dataset.g||'Other',cu=cfg('custom');put('cfg',{id:'custom',list:[...(cu.list||[]),{n:nm,g}]});pickEx(nm,fo);toast(`Added ${nm} (${g})`);return}
   if(b.id==='adddrop'){addDrop();dropRows();return}
   if(b.id==='addrp'){RP.push(null);dropRows();return}
   if(b.dataset.ddel!=null){DR.splice(+b.dataset.ddel,1);dropRows();return}
